@@ -9,6 +9,9 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Alltak Studio">
 <title>Alltak Studio Preview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800;900&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">
 <style>
 :root{
   --bg:#000000;--bg2:#0b0c0e;--bg3:#131418;--bg4:#1a1c21;
@@ -16,9 +19,12 @@
   --txt:#e7eaf0;--mute:#8a93a3;--mute2:#6b7383;
   --blue:#2563eb;--blue2:#1d4ed8;--sky:#38bdf8;--amber:#f59e0b;--pink:#f472b6;
   --ok:#22c55e;--wa:#25d366;--r:14px;
+  --ft:"Big Shoulders Display","Arial Narrow",sans-serif;
+  --fb:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
 }
 *{box-sizing:border-box}
-html,body{margin:0;background:var(--bg);color:var(--txt);font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Inter,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}
+html,body{margin:0;background:var(--bg);color:var(--txt);font:14px/1.45 var(--fb);-webkit-font-smoothing:antialiased}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 ::-webkit-scrollbar{width:8px;height:8px}::-webkit-scrollbar-thumb{background:#2a313d;border-radius:8px}::-webkit-scrollbar-track{background:transparent}
@@ -40,7 +46,7 @@ svg.i{width:16px;height:16px;flex:none}
 .hb.pri{background:var(--blue);border-color:var(--blue)}
 
 /* ---------- layout ---------- */
-.app{display:grid;grid-template-columns:300px minmax(0,1fr) 340px;gap:16px;padding:16px 20px 28px;max-width:1800px;margin:0 auto;align-items:start}
+.app{display:grid;grid-template-columns:340px minmax(0,1fr) 340px;gap:16px;padding:16px 20px 28px;max-width:1800px;margin:0 auto;align-items:start}
 .panel{background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);padding:14px}
 .left,.right{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto}
 .step{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin:2px 0 10px;font-weight:700;display:flex;align-items:center;gap:8px}
@@ -293,7 +299,7 @@ body.present .pbar{display:flex;position:fixed;left:50%;bottom:16px;transform:tr
   body>*:not(#printArea){display:none!important}
   #printArea{display:block!important}
 }
-#printArea{font:11pt/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#111827}
+#printArea{font:11pt/1.45 var(--fb);color:#111827}
 #printArea .ph{display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid #2563eb;padding-bottom:10px;margin-bottom:14px}
 #printArea .ph img{height:34px}
 #printArea .ph .rv{text-align:right;font-size:9.5pt;color:#374151}
@@ -315,6 +321,102 @@ body.present .pbar{display:flex;position:fixed;left:50%;bottom:16px;transform:tr
 #printArea .foot{margin-top:16px;border-top:1px solid #e5e7eb;padding-top:8px;font-size:8.5pt;color:#6b7280}
 #printArea .sig{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:34px;font-size:9pt;color:#374151}
 #printArea .sig div{border-top:1px solid #9ca3af;padding-top:4px;text-align:center}
+
+/* ---------- modo cliente (site) ---------- */
+.pub-only{display:none!important}
+body.public .pub-only{display:block!important}
+.pub-only-f{display:none!important}
+body.public .pub-only-f{display:inline-flex!important}
+.ib.cta{background:var(--blue);border-color:var(--blue);color:#fff}
+body.public .pub-hide{display:none!important}
+.edithelp{width:100%;display:flex;gap:6px 14px;flex-wrap:wrap;font-size:12.5px;color:#c3c9d4;padding:2px 2px 6px;border-bottom:1px solid var(--line);margin-bottom:2px}
+.edithelp b{color:var(--sky)}
+.scene-card.photo.big{padding:12px;border-color:var(--blue);background:linear-gradient(135deg,rgba(37,99,235,.18),rgba(56,189,248,.06))}
+.scene-card.photo.big .ph{width:72px;height:48px;font-size:22px}
+.scene-card.photo.big span{font-size:14px}
+.lead{background:linear-gradient(180deg,#1fb85a,#139447)!important;color:#fff!important;border:0!important;font-size:14.5px!important;padding:14px!important;box-shadow:0 12px 26px -12px rgba(37,211,102,.7)}
+.privacy{font-size:11.5px;color:var(--mute);display:flex;gap:8px;align-items:flex-start;margin:4px 2px 10px;line-height:1.45}
+
+/* ---------- pacotes, faq, amostra real, aplicadores ---------- */
+.pub-only-bar{display:none!important}
+body.public .pub-only-bar{display:flex!important}
+.pkg{display:inline-flex;flex-direction:column;align-items:flex-start;gap:1px;border:1px solid var(--line2);background:var(--bg3);padding:7px 12px;border-radius:11px;font-size:12.5px;font-weight:700;color:#d5dae3;text-align:left}
+.pkg small{font-weight:500;font-size:10.5px;color:var(--mute)}
+.pkg:hover{border-color:#46505f}
+.pkg.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.pkg.on small{color:#dbeafe}
+.real{display:none;margin-top:12px;gap:10px;align-items:center;padding:8px;border:1px solid var(--line);border-radius:10px;background:var(--bg2)}
+.real.on{display:flex}
+.real img{width:64px;height:64px;object-fit:cover;border-radius:8px;flex:none;background:#111}
+.real a{color:var(--sky);font-weight:700;font-size:12.5px;text-decoration:none}
+.real small{display:block;color:var(--mute);font-size:11px;margin-top:2px}
+details.faq{border:1px solid var(--line);border-radius:12px;background:var(--bg3);margin:10px 0}
+details.faq summary{cursor:pointer;padding:10px 12px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);list-style:none}
+details.faq summary::-webkit-details-marker{display:none}
+details.faq .q1{padding:0 12px 10px}
+details.faq b{display:block;font-size:13px;color:#fff;margin-top:8px}
+details.faq p{margin:2px 0 0;font-size:12.5px;color:#c3c9d4;line-height:1.5}
+.aplist{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+.ap{display:flex;align-items:center;gap:10px;border:1px solid var(--line2);background:var(--bg3);border-radius:12px;padding:10px 12px}
+.ap div{flex:1;min-width:0}
+.ap b{display:block;font-size:13.5px}
+.ap small{color:var(--mute);font-size:12px}
+
+/* ---------- catálogo no estilo do site Alltak ---------- */
+.cat-tabs{display:flex;gap:4px;margin:12px 0 10px;flex-wrap:wrap}
+.ct{font-family:var(--ft);font-weight:800;font-size:17px;letter-spacing:.03em;text-transform:uppercase;padding:9px 20px;background:#1b1c20;color:#d7dbe2;border:0;clip-path:polygon(9px 0,100% 0,calc(100% - 9px) 100%,0 100%)}
+.ct:hover{background:#25272c}
+.ct.on{background:#0080ff;color:#fff}
+.cat-fams{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:10px}
+.cf{font-family:var(--ft);font-weight:700;font-size:13.5px;letter-spacing:.04em;text-transform:uppercase;padding:7px 10px;background:#17181b;color:#c9ced6;border:0;border-radius:2px}
+.cf:hover{background:#222429}
+.cf.on{background:#fff;color:#000}
+.cat-search{width:100%;background:#0b0c0e;border:1px solid #2a2d33;border-radius:2px;padding:10px 12px;color:var(--txt);font:14px var(--fb);margin-bottom:8px}
+.cat-search:focus{outline:none;border-color:#0080ff}
+.cat-count{font-size:13px;color:var(--mute);margin:2px 0 10px}
+.cat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px 10px}
+.cat-grid .sw{text-align:left}
+.cat-grid .sw .chip{aspect-ratio:6/5;border-radius:2px;border:0;background:#2a2c30}
+.cat-grid .sw .chip::after{display:none}
+.cat-grid .sw .chip img{width:100%;height:100%;object-fit:cover;display:block}
+.cat-grid .sw:hover .chip{transform:none;filter:brightness(1.12)}
+.cat-grid .sw em{font-family:var(--ft);font-weight:800;font-size:15px;letter-spacing:.02em;text-transform:uppercase;line-height:1.05;margin-top:7px;color:#fff}
+.cat-grid .sw small{display:block;font-size:12px;color:var(--mute);margin-top:2px}
+.cat-grid .sw.onA .chip{outline:2px solid #0080ff;outline-offset:2px}
+.cat-grid .sw .bd{top:6px;right:auto;left:6px}
+
+/* ---------- tipografia: títulos ---------- */
+.brand .bt b,.stage-title b,.step,.sgroup,.line-h b,.spec-head h2,.card h4,.mhead h3,.mbody h5,.big b,.lbl,.pkg,.bar .bl,
+details.adj summary,details.faq summary,.empty b,.stat b,.pn b,.pbar .pn small,.scene-card span,.spec-head small,
+#printArea h1,#printArea h2,.btn,.hb,.ib,.tchip,.seg button,.tb{font-family:var(--ft);letter-spacing:.02em}
+.brand .bt b{font-size:19px;font-weight:800}
+.stage-title b{font-size:22px;font-weight:800}
+.step{font-size:14px;font-weight:800;letter-spacing:.08em}
+.sgroup{font-size:12.5px;font-weight:800;letter-spacing:.08em}
+.line-h b{font-size:16px;font-weight:800}
+.spec-head h2{font-size:24px;font-weight:800}
+.spec-head small{font-size:13px;font-weight:800;letter-spacing:.06em}
+.card h4{font-size:14px;font-weight:800;letter-spacing:.08em}
+.mhead h3{font-size:21px;font-weight:800}
+.mbody h5{font-size:16px;font-weight:800}
+.big b{font-size:42px;font-weight:900;letter-spacing:0}
+.lbl{font-size:13px;font-weight:800;letter-spacing:.1em}
+.pkg{font-size:15px;font-weight:800}
+.pkg small{font-family:var(--fb);letter-spacing:0}
+.bar .bl{font-size:12.5px;font-weight:800;letter-spacing:.08em}
+details.adj summary,details.faq summary{font-size:14px;font-weight:800;letter-spacing:.08em}
+.empty b{font-size:24px;font-weight:800}
+.stat b{font-size:20px;font-weight:800}
+.scene-card span{font-size:14px;font-weight:700}
+.scene-card span small{font-family:var(--fb);letter-spacing:0}
+.btn{font-size:16px;font-weight:800;letter-spacing:.03em}
+.hb,.ib,.tb{font-size:14px;font-weight:700}
+.seg button{font-size:14px;font-weight:700}
+.seg.sm button{font-size:13.5px}
+.tchip{font-size:14px;font-weight:700}
+.tchip small{font-family:var(--fb);letter-spacing:0}
+#printArea h1{font-size:28pt;font-weight:800;letter-spacing:.01em}
+#printArea h2{font-size:14pt;font-weight:800}
 
 /* ---------- embed ---------- */
 body.embed .top{display:none}
@@ -360,14 +462,14 @@ body.embed .app{padding-top:12px}
 <header class="top">
   <div class="brand">
     <img id="hdrLogo" alt="Alltak">
-    <div class="bt"><b>Studio Preview</b><span>Simulador de envelopamento</span></div>
+    <div class="bt"><b>Studio Preview</b><span id="hdrSub">Simulador de envelopamento</span></div>
     <div class="rev" id="hdrRev"></div>
   </div>
   <div class="top-r">
-    <button class="hb" id="btnProjects" title="Projetos salvos"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg><span>Projetos</span></button>
-    <button class="hb" id="btnSettings" title="Minha revenda"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l1.5-5h15L21 9M3 9v11h18V9M3 9h18M9 20v-6h6v6"/></svg><span>Minha revenda</span></button>
-    <button class="hb" id="btnIntTop" title="Integração"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 9l-4 3 4 3M16 9l4 3-4 3M13.5 6l-3 12"/></svg><span>Integração</span></button>
-    <button class="hb pri" id="btnPresent" title="Modo apresentação (tela cheia)"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>Apresentar</span></button>
+    <button class="hb pub-hide" id="btnProjects" title="Projetos salvos"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg><span>Projetos</span></button>
+    <button class="hb pub-hide" id="btnSettings" title="Minha revenda"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l1.5-5h15L21 9M3 9v11h18V9M3 9h18M9 20v-6h6v6"/></svg><span>Minha revenda</span></button>
+    <button class="hb pub-hide" id="btnIntTop" title="Integração"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 9l-4 3 4 3M16 9l4 3-4 3M13.5 6l-3 12"/></svg><span>Integração</span></button>
+    <button class="hb pri pub-hide" id="btnPresent" title="Modo apresentação (tela cheia)"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>Apresentar</span></button>
   </div>
 </header>
 
@@ -377,9 +479,13 @@ body.embed .app{padding-top:12px}
     <div id="scenes"></div>
     <input type="file" id="fileIn" accept="image/*" hidden>
     <div class="sep"></div>
-    <div class="step"><i>2</i>Película Alltak<span class="sp"></span><button class="lnk" id="btnImportCat" title="Importar catálogo oficial (JSON/CSV)">Importar catálogo</button></div>
+    <div class="step"><i>2</i>Película Alltak<span class="sp"></span><button class="lnk pub-hide" id="btnImportCat" title="Importar catálogo oficial (JSON/CSV)">Importar catálogo</button></div>
     <div class="apply" id="applyHint"></div>
-    <div id="catalog"></div>
+    <div class="cat-tabs" id="catTabs"></div>
+    <div class="cat-fams" id="catFams"></div>
+    <input class="cat-search" id="catSearch" type="search" placeholder="Buscar cor ou código…" aria-label="Buscar cor ou código">
+    <div class="cat-count" id="catCount"></div>
+    <div id="catalog" class="cat-grid"></div>
     <input type="file" id="catIn" accept=".json,.csv,text/csv,application/json" hidden>
   </aside>
 
@@ -387,10 +493,12 @@ body.embed .app{padding-top:12px}
     <div class="stage-bar">
       <div class="stage-title"><b id="sceneTitle">Veículo</b><small id="sceneSub">Arraste a barra para comparar antes e depois</small></div>
       <div class="ctrls">
-        <div class="seg" id="modeSeg" role="group" aria-label="Área de aplicação"></div>
+        <button class="ib cta pub-only-f" id="btnMyCar">📷 Usar minha foto</button>
+        <div class="seg pub-hide" id="modeSeg" role="group" aria-label="Área de aplicação"></div>
         <div class="seg" id="finishSeg" role="group" aria-label="Acabamento">
           <button data-v="gloss">Alto Brilho</button><button data-v="satin">Acetinado</button><button data-v="matte">Fosco</button>
         </div>
+        <div class="seg sm" id="envSeg" role="group" aria-label="Iluminação" title="Iluminação do ambiente"><button data-v="studio">Estúdio</button><button data-v="day">☀ Dia</button><button data-v="night">☾ Noite</button><button data-v="garage">Garagem</button></div>
         <button class="ib" id="btnCompare" title="Comparar até 4 películas lado a lado"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></svg>Comparar</button>
       </div>
     </div>
@@ -420,12 +528,13 @@ body.embed .app{padding-top:12px}
 
     <!-- ferramentas da foto -->
     <div class="bar" id="maskTools" hidden>
+      <div class="edithelp" id="editHelp"><span><b>1.</b> Toque na superfície: pintura do carro, parede, porta ou móvel (Varinha)</span><span><b>2.</b> Toque nas partes que faltaram</span><span><b>3.</b> Ajuste com Pincel/Borracha e toque em “Ver resultado”</span></div>
       <div class="seg sm" id="toolSeg">
         <button data-v="brush" title="Pincel">🖌 Pincel</button>
         <button data-v="eraser" title="Borracha">⌫ Borracha</button>
         <button data-v="wand" title="Varinha mágica: seleciona por cor">✨ Varinha</button>
         <button data-v="poly" title="Polígono">⬠ Polígono</button>
-        <button data-v="persp" title="Perspectiva da textura">⧉ Perspectiva</button>
+        <button data-v="persp" class="pub-hide" title="Perspectiva da textura">⧉ Perspectiva</button>
         <button data-v="pan" title="Mover a imagem ampliada">✋ Mover</button>
       </div>
       <div class="seg sm" id="areaSeg" title="Qual área está sendo marcada">
@@ -444,12 +553,18 @@ body.embed .app{padding-top:12px}
       <button class="tb on" id="toggleEdit">✓ Ver resultado</button>
     </div>
 
+    <!-- pacotes prontos (modo cliente) -->
+    <div class="bar pub-only-bar" id="pkgBar">
+      <span class="bl">Escolha o estilo</span>
+      <div id="pkgs" style="display:flex;gap:6px;flex-wrap:wrap"></div>
+    </div>
+
     <!-- alvo do catálogo + faixas -->
     <div class="bar" id="targetBar">
       <span class="bl">Aplicar em</span>
       <div id="targets" style="display:flex;gap:6px;flex-wrap:wrap"></div>
       <span class="grow"></span>
-      <div id="stripeWrap" style="display:flex;align-items:center;gap:6px"><span class="bl">Faixas</span><div class="seg sm" id="stripeSeg"></div></div>
+      <div id="stripeWrap" class="pub-hide" style="display:flex;align-items:center;gap:6px"><button class="tb" id="boBtn" title="Cromados, maçanetas, molduras e retrovisores em preto">Blackout</button><span class="bl">Faixas</span><div class="seg sm" id="stripeSeg"></div></div>
     </div>
 
     <!-- bandeja de comparação -->
@@ -477,21 +592,22 @@ body.embed .app{padding-top:12px}
         <div class="spec-head">
           <div class="thumb"><canvas id="specThumb" width="96" height="96"></canvas></div>
           <div style="min-width:0">
-            <small id="specLine">Alltak Tuning Ultra</small>
+            <small id="specLine">Alltak Wraps</small>
             <h2 id="specName">Azul Royal</h2>
             <span class="tag" id="specFinish">Alto Brilho</span><span class="tag grey" id="specType">Sólida</span>
           </div>
         </div>
         <dl class="kv">
-          <dt>Linha</dt><dd id="kvLine">—</dd>
-          <dt>Bobina</dt><dd><div class="seg sm" id="bobSeg"><button data-v="1.22">1,22 m</button><button data-v="1.52">1,52 m</button></div></dd>
+          <dt>Família</dt><dd id="kvLine">—</dd>
+          <dt class="pub-hide">Bobina</dt><dd class="pub-hide"><div class="seg sm" id="bobSeg"><button data-v="1.22">1,22 m</button><button data-v="1.52">1,52 m</button></div></dd>
           <dt>Uso</dt><dd id="kvUso">—</dd>
           <dt>Indicação</dt><dd id="kvAplic" style="font-size:12px;color:#c3c9d4">—</dd>
         </dl>
         <div class="extra" id="specExtra"></div>
+        <div class="real" id="specReal"></div>
       </div>
 
-      <div class="card">
+      <div class="card pub-hide">
         <h4><span>Metragem estimada</span></h4>
         <div class="est-in" id="estIn"></div>
         <div class="items" id="estItems"></div>
@@ -500,7 +616,7 @@ body.embed .app{padding-top:12px}
         <div class="warn" id="warn"></div>
       </div>
 
-      <div class="card">
+      <div class="card pub-hide">
         <h4><span>Orçamento rápido</span></h4>
         <label class="fld">Cliente<input id="qCliente" placeholder="Nome do cliente"></label>
         <div class="q" id="quote"></div>
@@ -508,17 +624,31 @@ body.embed .app{padding-top:12px}
       </div>
 
       <div>
+        <div class="pub-only">
+          <button class="btn lead" id="btnLead"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 18.2a8.2 8.2 0 01-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1112 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 01-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 00-.7.3 3 3 0 00-.9 2.2 5.2 5.2 0 001.1 2.7 11.8 11.8 0 004.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 001.8-1.2 2.2 2.2 0 00.1-1.2c0-.1-.2-.2-.5-.3z"/></svg>Quero esse visual · pedir orçamento</button>
+          <div class="privacy">🔒<span>Sua foto é processada só no seu aparelho e não é enviada para nenhum servidor. Ela só vai para nós se você enviar pelo WhatsApp.</span></div>
+          <details class="faq"><summary>Dúvidas frequentes</summary><div class="q1">
+            <b>Quanto tempo dura o envelopamento?</b><p>Depende da linha da película, da cor e do uso do carro (sol, garagem, lavagens). A durabilidade estimada está na ficha de cada película; o aplicador informa no orçamento.</p>
+            <b>Protege a pintura original?</b><p>Sim. A película fica por cima da pintura e ajuda contra riscos leves, sol e sujeira do dia a dia. Para proteção máxima existe a película transparente de proteção (PPF).</p>
+            <b>Dá para tirar depois?</b><p>Sim. Película de qualidade, aplicada e removida por profissional, sai sem danificar uma pintura original em bom estado.</p>
+            <b>Quanto tempo leva para aplicar?</b><p>Partes como teto e retrovisores costumam ficar prontas no mesmo dia. O carro completo leva alguns dias. O aplicador confirma o prazo.</p>
+            <b>Dá para aplicar em parede, porta, móveis e geladeira?</b><p>Sim. A linha Alltak Decor foi feita para ambientes internos: paredes, portas, móveis, bancadas e eletrodomésticos. A superfície precisa estar lisa, limpa e sem umidade.</p>
+            <b>Como limpo o adesivo decorativo?</b><p>Com pano macio, água e sabão neutro. Evite produtos abrasivos e esponjas ásperas.</p>
+            <b>Preciso mudar o documento do carro?</b><p>Se a cor predominante do carro mudar (envelopamento completo em outra cor), a alteração precisa ser registrada no documento junto ao Detran. Teto, retrovisores e faixas normalmente não exigem. Confirme as regras do seu estado.</p>
+          </div></details>
+        </div>
         <button class="btn primary" id="btnPng"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 20h14"/></svg>Baixar Prévia (PNG)</button>
-        <label class="chk" style="margin:-2px 0 12px 4px"><input type="checkbox" id="chkSplit"> Exportar com divisória Antes x Depois</label>
-        <button class="btn wa" id="btnWa"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 18.2a8.2 8.2 0 01-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1112 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 01-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 00-.7.3 3 3 0 00-.9 2.2 5.2 5.2 0 001.1 2.7 11.8 11.8 0 004.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 001.8-1.2 2.2 2.2 0 00.1-1.2c0-.1-.2-.2-.5-.3z"/></svg>Copiar Resumo Técnico (WhatsApp)</button>
-        <a class="linkwa" id="waOpen" href="#" target="_blank" rel="noopener">ou abrir direto no WhatsApp ↗</a>
-        <div class="grid2" style="margin-bottom:8px">
+        <label class="chk" style="margin:-2px 0 12px 4px"><input type="checkbox" id="chkSplit" checked> Exportar com divisória Antes x Depois</label>
+        <button class="btn wa pub-hide" id="btnWa"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 18.2a8.2 8.2 0 01-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1112 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 01-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 00-.7.3 3 3 0 00-.9 2.2 5.2 5.2 0 001.1 2.7 11.8 11.8 0 004.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 001.8-1.2 2.2 2.2 0 00.1-1.2c0-.1-.2-.2-.5-.3z"/></svg>Copiar Resumo Técnico (WhatsApp)</button>
+        <a class="linkwa pub-hide" id="waOpen" href="#" target="_blank" rel="noopener">ou abrir direto no WhatsApp ↗</a>
+        <div class="grid2 pub-hide" style="margin-bottom:8px">
           <button class="btn ghost" id="btnPdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 3h7l5 5v13H7zM14 3v5h5M9.5 13h5M9.5 17h5"/></svg>Proposta PDF</button>
           <button class="btn ghost" id="btnSave"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 3h11l3 3v15H5zM8 3v6h8V3M8 21v-7h8v7"/></svg>Salvar projeto</button>
           <button class="btn ghost" id="btnQR"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h3v3h-3zM18 18h3v3h-3zM18 14h3M14 18v3"/></svg>QR / Etiqueta</button>
           <button class="btn ghost" id="btnInt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 9l-4 3 4 3M16 9l4 3-4 3M13.5 6l-3 12"/></svg>Integração</button>
         </div>
-        <p class="disc">Simulação ilustrativa. Cores e texturas podem variar conforme tela e iluminação. Confirme no mostruário físico e na ficha técnica oficial Alltak. A metragem e o orçamento são estimativas de referência e devem ser validados na medição da peça ou do local.</p>
+        <p class="disc pub-only">Simulação ilustrativa. Cores e acabamentos podem variar conforme a tela e a iluminação. Peça para ver a amostra física antes de fechar.</p>
+        <p class="disc pub-hide">Simulação ilustrativa. Cores e texturas podem variar conforme tela e iluminação. Confirme no mostruário físico e na ficha técnica oficial Alltak. A metragem e o orçamento são estimativas de referência e devem ser validados na medição da peça ou do local.</p>
       </div>
     </div>
   </aside>
@@ -528,7 +658,7 @@ body.embed .app{padding-top:12px}
 <div class="pbar" id="pbar">
   <img id="pLogo" alt="Alltak">
   <button class="tb" id="pPrev" title="Película anterior (←)">◀</button>
-  <div class="pn"><small id="pLine">Tuning Ultra</small><b id="pName">Azul Royal</b></div>
+  <div class="pn"><small id="pLine">Wraps</small><b id="pName">—</b></div>
   <button class="tb" id="pNext" title="Próxima película (→)">▶</button>
   <div class="seg sm" id="pFinish"><button data-v="gloss">Brilho</button><button data-v="satin">Acetinado</button><button data-v="matte">Fosco</button></div>
   <button class="tb" id="pCmp">Comparar</button>
@@ -577,7 +707,7 @@ body.embed .app{padding-top:12px}
           <tr><th>Parâmetro</th><th>Valores</th><th>Uso</th></tr>
           <tr><td><code>cena</code></td><td>carro · suv · moto · parede · porta · bancada · geladeira · fachada · recepcao</td><td>Cenário inicial</td></tr>
           <tr><td><code>modo</code></td><td>completo · parcial · duas</td><td>Aplicação total, parcial (veículos) ou em duas cores</td></tr>
-          <tr><td><code>cor</code> / <code>cor2</code></td><td id="idList">id da película</td><td>Película principal e da área 2</td></tr>
+          <tr><td><code>cor</code> / <code>cor2</code></td><td id="idList">código ou id da película</td><td>Película principal e da área 2</td></tr>
           <tr><td><code>faixa</code> / <code>corfaixa</code></td><td>racing · lateral · inferior / id</td><td>Faixas decorativas em veículos</td></tr>
           <tr><td><code>acabamento</code></td><td>brilho · acetinado · fosco</td><td>Força o acabamento da cor principal</td></tr>
           <tr><td><code>bobina</code></td><td>1.22 · 1.52</td><td>Largura usada no cálculo de metragem</td></tr>
@@ -586,11 +716,11 @@ body.embed .app{padding-top:12px}
         </table>
         <h5>API de mensagens (postMessage) entre o portal e o simulador</h5>
         <div class="code">// Portal → Simulador
-frame.contentWindow.postMessage({ type: 'alltak:set', cena: 'carro', modo: 'duas', cor: 'tu-azul-royal', cor2: 'tu-preto-piano', faixa: 'racing', corfaixa: 'fo-branco-acetinado' }, '*');
+frame.contentWindow.postMessage({ type: 'alltak:set', cena: 'carro', modo: 'duas', cor: '18S192M', cor2: 'iwc-gloss-obsidian', faixa: 'racing', corfaixa: 'iwc-gloss-white-snowstorm' }, '*');
 frame.contentWindow.postMessage({ type: 'alltak:export' }, '*');          // responde 'alltak:exported' { dataUrl }
 frame.contentWindow.postMessage({ type: 'alltak:getState' }, '*');        // responde 'alltak:state'
 frame.contentWindow.postMessage({ type: 'alltak:loadCatalog', items: [
-  { id: 'novo-azul', nome: 'Azul Céu', linha: 'tuning', tipo: 'solid', cor: '#4aa3ff', acabamento: 'gloss', bobina: 1.52 }
+  { id: '18S49', codigo: '18S49', nome: 'Satin Blue', linha: 'wraps', familia: 'Satin', tipo: 'solid', cor: '#2f4b9e', acabamento: 'satin', bobina: 1.52, link: 'https://…', foto: 'https://…' }
 ]}, '*');
 
 // Simulador → Portal (a cada mudança)
@@ -601,9 +731,9 @@ window.addEventListener('message', (e) =&gt; {
 });</div>
         <h5>API JavaScript (mesma página)</h5>
         <div class="code">AlltakStudio.setScene('moto');           AlltakStudio.setMaterial('es-carbono-4d');
-AlltakStudio.setMode('duas');            AlltakStudio.setMaterial('tu-preto-piano', 'B');
+AlltakStudio.setMode('duas');            AlltakStudio.setMaterial('iwc-gloss-obsidian', 'B');
 AlltakStudio.setStripes('racing');       AlltakStudio.setFinish('matte');
-AlltakStudio.compare(['tu-azul-royal','fo-preto-fosco','es-carbono-4d']);
+AlltakStudio.compare(['18S192M','iwc-matte-black-velvet','es-carbono-4d']);
 AlltakStudio.getState();                 AlltakStudio.exportPNG();   // → dataURL
 AlltakStudio.loadCatalog([...]);         // injeta películas do catálogo oficial</div>
         <p>Segurança: ajuste a constante <code>ALLOWED_ORIGINS</code> no início do script para aceitar mensagens apenas dos domínios do portal oficial.</p>
@@ -680,7 +810,7 @@ AlltakStudio.loadCatalog([...]);         // injeta películas do catálogo ofici
       <h5>Link público</h5>
       <label class="fld">Endereço onde este simulador está hospedado (usado nos links e QR codes)<input id="cUrl" placeholder="https://www.suarevenda.com.br/alltak-studio.html"></label>
       <h5>Catálogo de películas</h5>
-      <p style="font-size:12px;color:var(--mute);margin:0 0 8px">Importe o catálogo oficial em JSON ou CSV (separador ; ou ,). Colunas: <code>id;nome;linha;tipo;cor;cor2;acabamento;bobina;uso</code>. Tipos: solid, metal, carbon, brushed, wood, marble, concrete.</p>
+      <p style="font-size:12px;color:var(--mute);margin:0 0 8px">Importe o catálogo oficial em JSON ou CSV (separador ; ou ,). Colunas: <code>id;codigo;nome;linha;familia;tipo;cor;cor2;acabamento;bobina;uso;link;foto</code> (linha: wraps, decor ou signs) (link = página do produto na loja, foto = imagem da amostra). Tipos: solid, metal, carbon, brushed, wood, marble, concrete.</p>
       <div style="display:flex;gap:8px;flex-wrap:wrap">
         <button class="tb" id="cImport">Importar JSON / CSV</button>
         <button class="tb" id="cTemplate">Baixar catálogo atual (CSV modelo)</button>
@@ -711,6 +841,31 @@ AlltakStudio.loadCatalog([...]);         // injeta películas do catálogo ofici
   </div>
 </div>
 
+<!-- MODAL PEDIDO DE ORÇAMENTO (cliente) -->
+<div class="modal" id="mLead" role="dialog" aria-modal="true">
+  <div class="mbox sm">
+    <div class="mhead"><h3>Pedir orçamento</h3><button class="x" data-close aria-label="Fechar">✕</button></div>
+    <div class="mbody">
+      <div id="leadStep1">
+        <p style="margin-top:0">Conte só o básico. Vamos te conectar com um aplicador para fazer o orçamento da sua simulação.</p>
+        <label class="fld">Seu nome<input id="lNome" autocomplete="given-name" placeholder="Como podemos te chamar?"></label>
+        <div class="f2">
+          <label class="fld">Cidade<input id="lCidade" autocomplete="address-level2" placeholder="Sua cidade"></label>
+          <label class="fld">Estado<select id="lUf"><option value="">UF</option></select></label>
+        </div>
+        <label class="fld"><span id="lCarroLbl">Seu carro (modelo e ano)</span><input id="lCarro" placeholder="Ex.: Onix 2022"></label>
+        <button class="btn lead" id="lNext" style="margin-top:6px">Continuar</button>
+      </div>
+      <div id="leadStep2" hidden>
+        <p style="margin-top:0" id="leadMsg"></p>
+        <div class="aplist" id="apList"></div>
+        <button class="btn ghost" id="lShare" style="margin-top:12px">Compartilhar a imagem da simulação</button>
+        <button class="tb" id="lBack" style="margin-top:4px">← Voltar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 <div class="toast" id="toast"></div>
 <div id="printArea"></div>
 <script>
@@ -719,6 +874,19 @@ AlltakStudio.loadCatalog([...]);         // injeta películas do catálogo ofici
    ALLTAK STUDIO PREVIEW v2 — arquivo único, sem dependências externas
    ===================================================================== */
 const ALLOWED_ORIGINS = ['*'];               // ex.: ['https://portal.alltak.com.br']
+/* ===== CONFIGURAÇÃO DO SITE (edite aqui) =====
+   whatsapp: número que recebe os pedidos de orçamento, só dígitos com DDI+DDD (ex.: '5511999999999').
+   publico:  true = versão do cliente final (site). Para abrir a versão completa da revenda use ?revenda=1 */
+const SITE_CONFIG = {
+  whatsapp: '',          // WhatsApp central (reserva quando não há aplicador na cidade do cliente)
+  nome: 'Alltak',
+  publico: true,
+  // Rede de aplicadores: o pedido vai para quem atende a cidade/UF do cliente. Exemplo:
+  // aplicadores: [{ nome: 'Studio Wrap', cidade: 'Curitiba', uf: 'PR', whatsapp: '5541999990000' }],
+  aplicadores: [],
+  // Preço "a partir de" por pacote (0 = não mostrar): completo, parcial, duo, blackout, faixas
+  precos: { completo: 0, parcial: 0, duo: 0, blackout: 0, faixas: 0 }
+};
 const LOGO = 'data:image/png;base64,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';
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
@@ -756,44 +924,79 @@ const NZ = makeNoise(7);
 function hex2rgb(h) { h = String(h).replace('#', ''); if (h.length === 3) h = h.split('').map(c => c + c).join(''); const n = parseInt(h, 16) || 0; return [n >> 16 & 255, n >> 8 & 255, n & 255]; }
 
 /* ---------------- catálogo ---------------- */
+const STORE = 'https://www.alltakstore.com.br/produtos/produtos/';
 const LINES = [
-  { id: 'tuning', name: 'Alltak Tuning Ultra', short: 'Tuning Ultra', desc: 'Cores sólidas e metálicas de alto brilho', bobina: 1.52, uso: 'Externo e interno', aplic: 'Envelopamento automotivo total ou parcial, motos, náutica, capacetes e peças.', ext: true },
-  { id: 'fosco', name: 'Alltak Fosco & Acetinado', short: 'Fosco & Acetinado', desc: 'Acabamentos matte e satin com reflexo suavizado', bobina: 1.52, uso: 'Externo e interno', aplic: 'Automotivo premium, detalhes, eletrodomésticos e mobiliário.', ext: true },
-  { id: 'especiais', name: 'Alltak Especiais', short: 'Especiais', desc: 'Fibra de carbono, camaleão e aço escovado', bobina: 1.52, uso: 'Externo e interno', aplic: 'Personalização automotiva, detalhes internos, painéis, eletrônicos e comunicação visual.', ext: true },
-  { id: 'decor', name: 'Alltak Decor', short: 'Decor', desc: 'Madeiras, mármores e cimento para ambientes', bobina: 1.22, uso: 'Interno', aplic: 'Paredes, portas, móveis, bancadas, eletrodomésticos e vitrines internas.', ext: false },
+  { id: 'wraps', name: 'Alltak Wraps', short: 'Wraps', desc: 'Películas para envelopamento automotivo', bobina: 1.52, uso: 'Externo e interno', aplic: 'Envelopamento automotivo total ou parcial, motos, náutica e peças.', ext: true },
+  { id: 'decor', name: 'Alltak Decor', short: 'Decor', desc: 'Adesivos decorativos para ambientes', bobina: 1.22, uso: 'Interno', aplic: 'Paredes, portas, móveis, bancadas e eletrodomésticos.', ext: false },
+  { id: 'signs', name: 'Alltak Signs', short: 'Signs', desc: 'Comunicação visual', bobina: 1.22, uso: 'Conforme ficha', aplic: 'Fachadas, vitrines, sinalização e comunicação visual.', ext: true },
 ];
+const FAMILY_DESC = { IWC: 'Innovative Wrap Collab', Satin: 'Acabamento acetinado' };
+const BLACK = 'iwc-gloss-obsidian', WHITE = 'iwc-gloss-white-snowstorm', DEFAULT_A = 'iwc-gloss-electric-blue';
 const DEFAULT_MATERIALS = [
-  { id: 'tu-azul-royal', line: 'tuning', name: 'Azul Royal', type: 'solid', color: '#1d4fd6', finish: 'gloss' },
-  { id: 'tu-vermelho-rubi', line: 'tuning', name: 'Vermelho Rubi', type: 'metal', color: '#9c0f22', finish: 'gloss' },
-  { id: 'tu-cinza-nardo', line: 'tuning', name: 'Cinza Nardo', type: 'solid', color: '#8b8f90', finish: 'gloss' },
-  { id: 'tu-verde-militar', line: 'tuning', name: 'Verde Militar', type: 'solid', color: '#4b5422', finish: 'gloss' },
-  { id: 'tu-preto-piano', line: 'tuning', name: 'Preto Piano', type: 'solid', color: '#0b0b0d', finish: 'gloss' },
-  { id: 'tu-amarelo-racing', line: 'tuning', name: 'Amarelo Racing', type: 'solid', color: '#f5c30c', finish: 'gloss' },
-  { id: 'tu-azul-metalico', line: 'tuning', name: 'Azul Metálico', type: 'metal', color: '#2563eb', finish: 'gloss' },
-  { id: 'tu-prata-metalico', line: 'tuning', name: 'Prata Metálico', type: 'metal', color: '#b4bac2', finish: 'gloss' },
-  { id: 'fo-preto-fosco', line: 'fosco', name: 'Preto Fosco', type: 'solid', color: '#131315', finish: 'matte' },
-  { id: 'fo-grafite-fosco', line: 'fosco', name: 'Grafite Fosco', type: 'solid', color: '#3b3f45', finish: 'matte' },
-  { id: 'fo-branco-acetinado', line: 'fosco', name: 'Branco Acetinado', type: 'solid', color: '#e6e6e2', finish: 'satin' },
-  { id: 'fo-petroleo-acetinado', line: 'fosco', name: 'Azul Petróleo Acetinado', type: 'solid', color: '#1e4a5b', finish: 'satin' },
-  { id: 'fo-verde-militar-fosco', line: 'fosco', name: 'Verde Militar Fosco', type: 'solid', color: '#4a5431', finish: 'matte' },
-  { id: 'fo-vinho-acetinado', line: 'fosco', name: 'Vinho Acetinado', type: 'metal', color: '#5c1727', finish: 'satin' },
-  { id: 'es-carbono-3d', line: 'especiais', name: 'Fibra de Carbono 3D', type: 'carbon', variant: '3d', color: '#2a2c30', finish: 'satin' },
-  { id: 'es-carbono-4d', line: 'especiais', name: 'Fibra de Carbono 4D', type: 'carbon', variant: '4d', color: '#2a2c30', finish: 'gloss' },
-  { id: 'es-camaleao-roxo', line: 'especiais', name: 'Camaleão Roxo-Verde', type: 'chameleon', stops: ['#2a0b52', '#3f2fb0', '#13708e', '#3c9a6c'], color: '#3f2fb0', finish: 'gloss' },
-  { id: 'es-camaleao-dourado', line: 'especiais', name: 'Camaleão Azul-Dourado', type: 'chameleon', stops: ['#0b2563', '#1d6fa3', '#a8841f', '#6b3a10'], color: '#1d6fa3', finish: 'gloss' },
-  { id: 'es-aco-prata', line: 'especiais', name: 'Aço Escovado Prata', type: 'brushed', color: '#a7adb4', finish: 'satin' },
-  { id: 'es-aco-titanio', line: 'especiais', name: 'Aço Escovado Titânio', type: 'brushed', color: '#5f656d', finish: 'satin' },
-  { id: 'de-carvalho', line: 'decor', name: 'Madeira Carvalho', type: 'wood', color: '#c7a072', color2: '#7f5434', finish: 'satin' },
-  { id: 'de-nogueira', line: 'decor', name: 'Madeira Nogueira', type: 'wood', color: '#8c603d', color2: '#3d2516', finish: 'satin' },
-  { id: 'de-carrara', line: 'decor', name: 'Mármore Carrara', type: 'marble', color: '#eeece7', color2: '#6f747c', finish: 'gloss' },
-  { id: 'de-nero', line: 'decor', name: 'Mármore Nero', type: 'marble', color: '#17181b', color2: '#d8d5ce', finish: 'gloss' },
-  { id: 'de-cimento', line: 'decor', name: 'Cimento Queimado', type: 'concrete', color: '#8f918e', finish: 'matte' },
+  { id: 'iwc-matte-pure-grey-aluminium', line: 'wraps', family: 'IWC', name: 'Matte Pure Grey Aluminium', type: 'metal', color: '#8e9196', finish: 'matte', url: STORE + 'matte-pure-grey-aluminium' },
+  { id: 'iwc-matte-combat-green', line: 'wraps', family: 'IWC', name: 'Matte Combat Green', type: 'solid', color: '#4b5534', finish: 'matte', url: STORE + 'matte-combat-green' },
+  { id: 'iwc-matte-blueberry-aluminium', line: 'wraps', family: 'IWC', name: 'Matte Blueberry Aluminium', type: 'metal', color: '#3b4f8c', finish: 'matte', url: STORE + 'matte-blueberry-aluminium' },
+  { id: 'iwc-gloss-silver-starlight-metallic', line: 'wraps', family: 'IWC', name: 'Gloss Silver Starlight Metallic', type: 'metal', color: '#b9bec6', finish: 'gloss', url: STORE + 'gloss-silver-starlight-metallic' },
+  { id: 'iwc-gloss-grey-moonlit', line: 'wraps', family: 'IWC', name: 'Gloss Grey Moonlit', type: 'solid', color: '#6f747b', finish: 'gloss', url: STORE + 'gloss-grey-moonlit' },
+  { id: 'iwc-gloss-black-diamond-metallic', line: 'wraps', family: 'IWC', name: 'Gloss Black Diamond Metallic', type: 'metal', color: '#1c1d22', finish: 'gloss', url: STORE + 'gloss-black-diamond-metallic' },
+  { id: 'iwc-gloss-ashe-grey', line: 'wraps', family: 'IWC', name: 'Gloss Ashe Grey', type: 'solid', color: '#9a9b98', finish: 'gloss', url: STORE + 'gloss-ashe-grey' },
+  { id: 'iwc-satin-pink-fever-metallic', line: 'wraps', family: 'IWC', name: 'Satin Pink Fever Metallic', type: 'metal', color: '#c0507e', finish: 'satin', url: STORE + 'satin-pink-fever-metallic' },
+  { id: 'iwc-satin-pearl-white', line: 'wraps', family: 'IWC', name: 'Satin Pearl White', type: 'metal', color: '#ecebe6', finish: 'satin', url: STORE + 'satin-pearl-white' },
+  { id: 'iwc-satin-jade-metallic', line: 'wraps', family: 'IWC', name: 'Satin Jade Metallic', type: 'metal', color: '#2f8f7a', finish: 'satin', url: STORE + 'satin-jade-metallic', code: '18IWC459', foto: 'https://images.tcdn.com.br/img/img_prod/1421958/satin_jade_metallic_269_1_248b577037bb89f713c823220849d4b5.jpg' },
+  { id: 'iwc-satin-green-jungle-metallic', line: 'wraps', family: 'IWC', name: 'Satin Green Jungle Metallic', type: 'metal', color: '#2f5a3a', finish: 'satin', url: STORE + 'satin-green-jungle-metallic' },
+  { id: 'iwc-satin-golden-harmony-metallic', line: 'wraps', family: 'IWC', name: 'Satin Golden Harmony Metallic', type: 'metal', color: '#b89a52', finish: 'satin', url: STORE + 'satin-golden-harmony-metallic' },
+  { id: 'iwc-satin-charcoal-nightfall-metallic', line: 'wraps', family: 'IWC', name: 'Satin Charcoal Nightfall Metallic', type: 'metal', color: '#33363c', finish: 'satin', url: STORE + 'satin-charcoal-nightfall-metallic' },
+  { id: 'iwc-satin-black-whisper', line: 'wraps', family: 'IWC', name: 'Satin Black Whisper', type: 'solid', color: '#18191b', finish: 'satin', url: STORE + 'satin-black-whisper' },
+  { id: 'iwc-matte-steel-grey', line: 'wraps', family: 'IWC', name: 'Matte Steel Grey', type: 'solid', color: '#5c6168', finish: 'matte', url: STORE + 'matte-steel-grey' },
+  { id: 'iwc-matte-red-mercury-aluminium', line: 'wraps', family: 'IWC', name: 'Matte Red Mercury Aluminium', type: 'metal', color: '#8e1f24', finish: 'matte', url: STORE + 'matte-red-mercury-aluminium' },
+  { id: 'iwc-matte-purple-amethyst-aluminium', line: 'wraps', family: 'IWC', name: 'Matte Purple Amethyst Aluminium', type: 'metal', color: '#6a4a8a', finish: 'matte', url: STORE + 'matte-purple-amethyst-aluminium' },
+  { id: 'iwc-matte-golden-highway-aluminium', line: 'wraps', family: 'IWC', name: 'Matte Golden Highway Aluminium', type: 'metal', color: '#b08d45', finish: 'matte', url: STORE + 'matte-golden-highway-aluminium' },
+  { id: 'iwc-matte-deep-purple-aluminium', line: 'wraps', family: 'IWC', name: 'Matte Deep Purple Aluminium', type: 'metal', color: '#3e2a5a', finish: 'matte', url: STORE + 'matte-deep-purple-aluminium' },
+  { id: 'iwc-matte-bronze-sunburn', line: 'wraps', family: 'IWC', name: 'Matte Bronze Sunburn', type: 'solid', color: '#8a5a35', finish: 'matte', url: STORE + 'matte-bronze-sunburn' },
+  { id: 'iwc-matte-blue-steel-aluminium', line: 'wraps', family: 'IWC', name: 'Matte Blue Steel Aluminium', type: 'metal', color: '#4a6684', finish: 'matte', url: STORE + 'matte-blue-steel-aluminium' },
+  { id: 'iwc-matte-black-velvet', line: 'wraps', family: 'IWC', name: 'Matte Black Velvet', type: 'solid', color: '#151517', finish: 'matte', url: STORE + 'matte-black-velvet' },
+  { id: 'iwc-gloss-zephyr-yellow', line: 'wraps', family: 'IWC', name: 'Gloss Zephyr Yellow', type: 'solid', color: '#f2c81a', finish: 'gloss', url: STORE + 'gloss-zephyr-yellow' },
+  { id: 'iwc-gloss-white-snowstorm', line: 'wraps', family: 'IWC', name: 'Gloss White Snowstorm', type: 'solid', color: '#f1f2f0', finish: 'gloss', url: STORE + 'gloss-white-snowstorm' },
+  { id: 'iwc-gloss-tangerine-dream', line: 'wraps', family: 'IWC', name: 'Gloss Tangerine Dream', type: 'solid', color: '#ee7a1e', finish: 'gloss', url: STORE + 'gloss-tangerine-dream' },
+  { id: 'iwc-gloss-pearl-white', line: 'wraps', family: 'IWC', name: 'Gloss Pearl White', type: 'metal', color: '#eeede6', finish: 'gloss', url: STORE + 'gloss-pearl-white' },
+  { id: 'iwc-gloss-red-hot', line: 'wraps', family: 'IWC', name: 'Gloss Red Hot', type: 'solid', color: '#c8121e', finish: 'gloss', url: STORE + 'gloss-red-hot' },
+  { id: 'iwc-gloss-olive-riot', line: 'wraps', family: 'IWC', name: 'Gloss Olive Riot', type: 'solid', color: '#6b6a2e', finish: 'gloss', url: STORE + 'gloss-olive-riot' },
+  { id: 'iwc-gloss-obsidian', line: 'wraps', family: 'IWC', name: 'Gloss Obsidian', type: 'solid', color: '#0d0e10', finish: 'gloss', url: STORE + 'gloss-obsidian' },
+  { id: 'iwc-gloss-mist-blue', line: 'wraps', family: 'IWC', name: 'Gloss Mist Blue', type: 'solid', color: '#8fa9c2', finish: 'gloss', url: STORE + 'gloss-mist-blue' },
+  { id: 'iwc-gloss-emerald-metallic', line: 'wraps', family: 'IWC', name: 'Gloss Emerald Metallic', type: 'metal', color: '#0f6b48', finish: 'gloss', url: STORE + 'gloss-emerald-metallic' },
+  { id: 'iwc-gloss-electric-blue', line: 'wraps', family: 'IWC', name: 'Gloss Electric Blue', type: 'solid', color: '#1c58e0', finish: 'gloss', url: STORE + 'gloss-electric-blue' },
+  { id: 'iwc-gloss-desert-sandstorm', line: 'wraps', family: 'IWC', name: 'Gloss Desert Sandstorm', type: 'solid', color: '#c2a27a', finish: 'gloss', url: STORE + 'gloss-desert-sandstorm' },
+  { id: 'iwc-gloss-delirium-pink-metallic', line: 'wraps', family: 'IWC', name: 'Gloss Delirium Pink Metallic', type: 'metal', color: '#d0408a', finish: 'gloss', url: STORE + 'gloss-delirium-pink-metallic' },
+  { id: 'iwc-gloss-deep-purple-metallic', line: 'wraps', family: 'IWC', name: 'Gloss Deep Purple Metallic', type: 'metal', color: '#3f2266', finish: 'gloss', url: STORE + 'gloss-deep-purple-metallic' },
+  { id: 'iwc-gloss-charcoal-echoes-metallic', line: 'wraps', family: 'IWC', name: 'Gloss Charcoal Echoes Metallic', type: 'metal', color: '#3a3d43', finish: 'gloss', url: STORE + 'gloss-charcoal-echoes-metallic' },
+  { id: 'iwc-gloss-blue-skyline', line: 'wraps', family: 'IWC', name: 'Gloss Blue Skyline', type: 'solid', color: '#3c8fd6', finish: 'gloss', url: STORE + 'gloss-blue-skyline' },
+  { id: 'iwc-gloss-blue-dream', line: 'wraps', family: 'IWC', name: 'Gloss Blue Dream', type: 'solid', color: '#2a4fb5', finish: 'gloss', url: STORE + 'gloss-blue-dream' },
+  { id: 'iwc-gloss-blaze-red', line: 'wraps', family: 'IWC', name: 'Gloss Blaze Red', type: 'solid', color: '#b81c1c', finish: 'gloss', url: STORE + 'gloss-blaze-red' },
+  { id: '18s192m', line: 'wraps', family: 'Satin', code: '18S192M', name: 'Satin Deep Blue Metallic', type: 'metal', color: '#355f85', finish: 'satin' },
+  { id: '18s48m', line: 'wraps', family: 'Satin', code: '18S48M', name: 'Satin Blueberry Metallic', type: 'metal', color: '#03a6c4', finish: 'satin' },
+  { id: '18s49', line: 'wraps', family: 'Satin', code: '18S49', name: 'Satin Blue', type: 'solid', color: '#2f4b9e', finish: 'satin' },
+  { id: '18s41m', line: 'wraps', family: 'Satin', code: '18S41M', name: 'Satin Nebula Purple Metallic', type: 'metal', color: '#5f5571', finish: 'satin' },
+  { id: '18s50m', line: 'wraps', family: 'Satin', code: '18S50M', name: 'Satin Gotham Blue Metallic', type: 'metal', color: '#4a4e61', finish: 'satin' },
+  { id: 'es-carbono-3d', line: 'wraps', family: 'Carbon', demo: true, name: 'Fibra de Carbono 3D', type: 'carbon', variant: '3d', color: '#2a2c30', finish: 'satin' },
+  { id: 'es-carbono-4d', line: 'wraps', family: 'Carbon', demo: true, name: 'Fibra de Carbono 4D', type: 'carbon', variant: '4d', color: '#2a2c30', finish: 'gloss' },
+  { id: 'es-camaleao-roxo', line: 'wraps', family: 'Efeitos', demo: true, name: 'Camaleão Roxo-Verde', type: 'chameleon', stops: ['#2a0b52', '#3f2fb0', '#13708e', '#3c9a6c'], color: '#3f2fb0', finish: 'gloss' },
+  { id: 'es-camaleao-dourado', line: 'wraps', family: 'Efeitos', demo: true, name: 'Camaleão Azul-Dourado', type: 'chameleon', stops: ['#0b2563', '#1d6fa3', '#a8841f', '#6b3a10'], color: '#1d6fa3', finish: 'gloss' },
+  { id: 'es-aco-prata', line: 'wraps', family: 'Efeitos', demo: true, name: 'Aço Escovado Prata', type: 'brushed', color: '#a7adb4', finish: 'satin' },
+  { id: 'es-aco-titanio', line: 'wraps', family: 'Efeitos', demo: true, name: 'Aço Escovado Titânio', type: 'brushed', color: '#5f656d', finish: 'satin' },
+  { id: 'de-carvalho', line: 'decor', family: 'Madeiras', demo: true, name: 'Madeira Carvalho', type: 'wood', color: '#c7a072', color2: '#7f5434', finish: 'satin' },
+  { id: 'de-nogueira', line: 'decor', family: 'Madeiras', demo: true, name: 'Madeira Nogueira', type: 'wood', color: '#8c603d', color2: '#3d2516', finish: 'satin' },
+  { id: 'de-carrara', line: 'decor', family: 'Mármores', demo: true, name: 'Mármore Carrara', type: 'marble', color: '#eeece7', color2: '#6f747c', finish: 'gloss' },
+  { id: 'de-nero', line: 'decor', family: 'Mármores', demo: true, name: 'Mármore Nero', type: 'marble', color: '#17181b', color2: '#d8d5ce', finish: 'gloss' },
+  { id: 'de-cimento', line: 'decor', family: 'Cimento', demo: true, name: 'Cimento Queimado', type: 'concrete', color: '#8f918e', finish: 'matte' },
 ];
 let MATERIALS = DEFAULT_MATERIALS.map(m => ({ ...m }));
 const FIN_LABEL = { gloss: 'Alto Brilho', satin: 'Acetinado', matte: 'Fosco' };
 const TYPE_LABEL = { solid: 'Sólida', metal: 'Metálica', carbon: 'Textura carbono', chameleon: 'Camaleão perolado', brushed: 'Metal escovado', wood: 'Madeirado', marble: 'Marmorizado', concrete: 'Cimentício' };
 const matById = id => MATERIALS.find(m => m.id === id) || MATERIALS[0];
+const matByRef = r => { if (!r) return null; const k = String(r).toLowerCase(); return MATERIALS.find(m => m.id.toLowerCase() === k || (m.code && m.code.toLowerCase() === k)) || null; };
+const codeOf = m => m.code ? 'Cód. ' + m.code : '';
 const lineById = id => LINES.find(l => l.id === id) || LINES[0];
+const UFS = 'AC AL AP AM BA CE DF ES GO MA MT MS MG PA PB PR PE PI RJ RN RS RO RR SC SP SE TO'.split(' ');
 const swatchCss = m => m.type === 'chameleon' ? `linear-gradient(135deg,${m.stops.join(',')})` : m.type === 'carbon' ? 'repeating-linear-gradient(45deg,#1b1d21 0 3px,#3a3d43 3px 6px)' : m.type === 'wood' ? `linear-gradient(180deg,${m.color},${m.color2})` : m.color;
 
 /* ---------------- texturas procedurais ---------------- */
@@ -915,7 +1118,8 @@ function rgr(ctx, x, y, r0, r1, st) { const g = ctx.createRadialGradient(x, y, r
 function rr(ctx, x, y, w, h, r) { r = Math.min(r, w / 2, h / 2); ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
 function poly(ctx, p) { ctx.beginPath(); ctx.moveTo(p[0], p[1]); for (let i = 2; i < p.length; i += 2) ctx.lineTo(p[i], p[i + 1]); ctx.closePath(); }
 function softRect(ctx, x, y, w, h, blur, alpha) { ctx.save(); for (let i = 8; i >= 1; i--) { const e = blur * i / 8; ctx.fillStyle = `rgba(0,0,0,${alpha / 8})`; rr(ctx, x - e, y - e, w + 2 * e, h + 2 * e, Math.max(2, e)); ctx.fill(); } ctx.restore(); }
-const FONT = 'system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif';
+const FONT = '"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif';
+const FONT_T = '"Big Shoulders Display","Arial Narrow",sans-serif';
 function studioBg(c, shY, shW = 500) {
   c.fillStyle = lg(c, 0, 0, 0, 750, [[0, '#1b2029'], [.62, '#0f1216'], [.63, '#15181d'], [1, '#07080a']]); c.fillRect(0, 0, 1200, 750);
   ell(c, 600, 380, 580, 270, 'rgba(37,99,235,0.24)');
@@ -1004,7 +1208,7 @@ function bodyPaint(c, y0, y1) {
 const CAR = {
   name: 'Sedan', full: 'Veículo · Sedan / Esportivo', group: 'veic', exterior: true, vehicle: true,
   sizes: ['compacto', 'sedan'], stripeTypes: ['racing', 'lateral', 'inferior'],
-  mainLabel: 'Carroceria', accentLabel: 'Teto e retrovisores',
+  mainLabel: 'Carroceria', accentLabel: 'Teto e retrovisores', pkgPartial: 'Teto preto',
   bg(c) { studioBg(c, 636); },
   surface(c) {
     carBody(c); c.fillStyle = bodyPaint(c, 288, 640); c.fill();
@@ -1056,6 +1260,12 @@ const CAR = {
       c.lineWidth = 20; c.beginPath(); c.moveTo(170, 530); c.quadraticCurveTo(620, 520, 1045, 524); c.stroke();
     }
   },
+  blackout(c) {
+    c.strokeStyle = '#0a0b0d'; c.lineWidth = 5; carGlass(c); c.stroke();
+    carMirror(c); c.fillStyle = lg(c, 0, 372, 0, 405, [[0, '#3a3e45'], [.45, '#121316'], [1, '#050607']]); c.fill();
+    c.save(); carMirror(c); c.clip(); ell(c, 480, 380, 22, 4, 'rgba(255,255,255,0.55)'); c.restore();
+    for (const [x, y] of [[575, 436], [770, 431]]) { c.fillStyle = '#0c0d10'; rr(c, x, y, 44, 9, 4); c.fill(); c.fillStyle = 'rgba(255,255,255,0.25)'; c.fillRect(x + 4, y + .5, 36, 1); }
+  },
   details(c) {
     for (const cx of [330, 850]) {
       c.save(); c.beginPath(); c.rect(0, 0, 1200, 590); c.clip(); c.fillStyle = '#050607'; c.beginPath(); c.arc(cx, 562, 87, 0, TAU); c.fill(); c.restore();
@@ -1096,7 +1306,7 @@ function suvMirror(c) { c.beginPath(); c.moveTo(440, 392); c.bezierCurveTo(436, 
 const SUV = {
   name: 'SUV', full: 'Veículo · SUV / Picape', group: 'veic', exterior: true, vehicle: true,
   sizes: ['suv', 'picape'], stripeTypes: ['racing', 'lateral', 'inferior'],
-  mainLabel: 'Carroceria', accentLabel: 'Teto, colunas e retrovisores',
+  mainLabel: 'Carroceria', accentLabel: 'Teto, colunas e retrovisores', pkgPartial: 'Teto preto',
   bg(c) { studioBg(c, 646, 520); },
   surface(c) {
     suvBody(c); c.fillStyle = bodyPaint(c, 279, 650); c.fill();
@@ -1145,6 +1355,12 @@ const SUV = {
       c.lineWidth = 18; c.beginPath(); c.moveTo(160, 522); c.quadraticCurveTo(620, 514, 1040, 516); c.stroke();
     }
   },
+  blackout(c) {
+    c.strokeStyle = '#0a0b0d'; c.lineWidth = 5; suvGlass(c); c.stroke();
+    suvMirror(c); c.fillStyle = lg(c, 0, 362, 0, 397, [[0, '#3a3e45'], [.45, '#121316'], [1, '#050607']]); c.fill();
+    c.save(); suvMirror(c); c.clip(); ell(c, 470, 370, 22, 4, 'rgba(255,255,255,0.55)'); c.restore();
+    for (const [x, y] of [[575, 428], [765, 426]]) { c.fillStyle = '#0c0d10'; rr(c, x, y, 44, 9, 4); c.fill(); c.fillStyle = 'rgba(255,255,255,0.25)'; c.fillRect(x + 4, y + .5, 36, 1); }
+  },
   details(c) {
     for (const cx of [330, 880]) {
       c.save(); c.beginPath(); c.rect(0, 0, 1200, 596); c.clip(); c.fillStyle = '#050607'; c.beginPath(); c.arc(cx, 568, 92, 0, TAU); c.fill(); c.restore();
@@ -1192,7 +1408,7 @@ const MOTO_PARTS = {
 const MOTO = {
   name: 'Moto', full: 'Veículo · Motocicleta', group: 'veic', exterior: true, vehicle: true,
   sizes: ['street', 'esportiva'], stripeTypes: ['racing', 'lateral'],
-  mainLabel: 'Carenagens', accentLabel: 'Tanque',
+  mainLabel: 'Carenagens', accentLabel: 'Tanque', pkgPartial: 'Só o tanque', pkgKeepColor: true,
   bg(c) {
     studioBg(c, 660, 420);
     motoWheel(c, 300, 560, 100); motoWheel(c, 870, 560, 104);
@@ -1656,18 +1872,18 @@ const curScene = () => state.scene === 'photo' ? PHOTO_META : SCENES[state.scene
    ===================================================================== */
 const state = {
   scene: 'car', mode: 'full', target: 'A',
-  mats: { A: 'tu-azul-royal', B: 'tu-preto-piano', S: 'fo-branco-acetinado' },
-  fin: { A: 'gloss', B: 'gloss', S: 'satin' },
+  mats: { A: DEFAULT_A, B: BLACK, S: WHITE },
+  fin: { A: 'gloss', B: 'gloss', S: 'gloss' },
   bobina: 1.52, split: .5, stripes: 'none',
   vsize: { car: 'sedan', suv: 'suv', moto: 'esportiva' },
   dims: {}, fridgeSides: false,
-  light: 1, curve: .6, texScale: 1,
+  light: 1, curve: .6, texScale: 1, env: 'studio', blackout: false, lead: { nome: '', cidade: '', uf: '', carro: '' },
   view: 'normal', compare: false, cmp: [],
   edit: false, tool: 'brush', area: 1, brush: 44, tol: 28, feather: 2,
   quote: { cliente: '', obs: '', labor: null, disc: 0 }
 };
 for (const id of [...Object.keys(SCENES), 'photo']) { const a = (id === 'photo' ? PHOTO_META : SCENES[id]).areas; if (a) state.dims[id] = { A: [a.A[1], a.A[2]], B: [a.B[1], a.B[2]] }; }
-const CFG_DEFAULT = { nome: '', fone: '', site: '', cidade: '', logo: null, seal: true, labor: 0, validade: 7, prices: { tuning: 0, fosco: 0, especiais: 0, decor: 0, integrado: 0 }, url: '' };
+const CFG_DEFAULT = { nome: '', fone: '', site: '', cidade: '', logo: null, seal: true, labor: 0, validade: 7, prices: { wraps: 0, decor: 0, signs: 0, integrado: 0 }, url: '' };
 let cfg = Object.assign({}, CFG_DEFAULT, store.get('alltakStudio.cfg', {}));
 cfg.prices = Object.assign({}, CFG_DEFAULT.prices, cfg.prices || {});
 const saveCfg = () => store.set('alltakStudio.cfg', cfg);
@@ -1867,7 +2083,8 @@ function zonesFor(matAOverride) {
   const A = matAOverride ? { m: matById(matAOverride), fin: matById(matAOverride).finish } : { m: matById(state.mats.A), fin: state.fin.A };
   const B = mode === 'duo' ? { m: matById(state.mats.B), fin: state.fin.B } : null;
   const S = sc.vehicle && state.stripes !== 'none' ? { m: matById(state.mats.S), fin: state.fin.S } : null;
-  return { mode, A, B, S };
+  const blackout = !!(sc.vehicle && sc.blackout && state.blackout);
+  return { mode, A, B, S, blackout };
 }
 function compositeTo(D, Z, out) {
   const { w, h, maskAll, maskAcc } = D, b = D.sd.data;
@@ -1890,6 +2107,7 @@ function compositeTo(D, Z, out) {
   if (out.width !== w || out.height !== h) { out.width = w; out.height = h; }
   const ox = out.getContext('2d'); ox.putImageData(img, 0, 0);
   if (D.det) ox.drawImage(D.det, 0, 0);
+  if (Z.blackout) { const sc = D.w / 1200; ox.save(); ox.setTransform(sc, 0, 0, sc, 0, 0); SCENES[D.id].blackout(ox); ox.restore(); }
   return out;
 }
 
@@ -1898,7 +2116,7 @@ const cmpCanvases = [];
 const cmpC = mk(1, 1);
 function renderCompare(D) {
   const list = state.cmp.slice(0, 4);
-  list.forEach((id, k) => { cmpCanvases[k] = cmpCanvases[k] || mk(1, 1); compositeTo(D, zonesFor(id), cmpCanvases[k]); });
+  list.forEach((id, k) => { cmpCanvases[k] = cmpCanvases[k] || mk(1, 1); compositeTo(D, zonesFor(id), cmpCanvases[k]); applyEnv(cmpCanvases[k].getContext('2d'), D.w, D.h); });
   const W = D.w, H = D.h; cmpC.width = W; cmpC.height = H;
   const x = cmpC.getContext('2d'); x.fillStyle = '#07080a'; x.fillRect(0, 0, W, H);
   const n = list.length, cols = n <= 1 ? 1 : 2, rows = n <= 2 ? 1 : 2, gap = Math.round(W * .006);
@@ -1909,11 +2127,11 @@ function renderCompare(D) {
     const sc = Math.min(cw / W, ch / H), dw = W * sc, dh = H * sc, ox = cx + (cw - dw) / 2, oy = cy + (ch - dh) / 2;
     x.save(); rr(x, ox, oy, dw, dh, 10 * u); x.clip(); x.drawImage(cmpCanvases[k], ox, oy, dw, dh); x.restore();
     const m = matById(id), L = lineById(m.line), t1 = m.name, t2 = `${L.short} · ${FIN_LABEL[m.finish]}`;
-    x.font = `700 ${15 * u}px ${FONT}`; const w1 = x.measureText(t1).width; x.font = `600 ${11 * u}px ${FONT}`; const w2 = x.measureText(t2).width;
+    x.font = `800 ${19 * u}px ${FONT_T}`; const w1 = x.measureText(t1).width; x.font = `600 ${11 * u}px ${FONT}`; const w2 = x.measureText(t2).width;
     const bw = Math.max(w1, w2) + 54 * u, bh = 46 * u, bx = ox + 12 * u, by = oy + dh - bh - 12 * u;
     x.fillStyle = 'rgba(14,16,19,0.8)'; rr(x, bx, by, bw, bh, 10 * u); x.fill();
-    x.fillStyle = '#38bdf8'; x.font = `800 ${16 * u}px ${FONT}`; x.fillText(String(k + 1), bx + 12 * u, by + 29 * u);
-    x.fillStyle = '#fff'; x.font = `700 ${15 * u}px ${FONT}`; x.fillText(t1, bx + 36 * u, by + 21 * u);
+    x.fillStyle = '#38bdf8'; x.font = `900 ${22 * u}px ${FONT_T}`; x.fillText(String(k + 1), bx + 12 * u, by + 29 * u);
+    x.fillStyle = '#fff'; x.font = `800 ${19 * u}px ${FONT_T}`; x.fillText(t1, bx + 36 * u, by + 21 * u);
     x.fillStyle = '#9fb0c6'; x.font = `600 ${11 * u}px ${FONT}`; x.fillText(t2, bx + 36 * u, by + 37 * u);
   });
   if (!n) { x.fillStyle = '#8a93a3'; x.font = `600 ${22 * u}px ${FONT}`; x.textAlign = 'center'; x.fillText('Clique nas películas do catálogo para comparar', W / 2, H / 2); x.textAlign = 'left'; }
@@ -1975,6 +2193,26 @@ function drawView() {
   vctx.drawImage(cur.base, 0, 0);
   const sx = Math.round(state.split * cur.w);
   vctx.save(); vctx.beginPath(); vctx.rect(sx, 0, cur.w - sx, cur.h); vctx.clip(); vctx.drawImage(afterC, 0, 0); vctx.restore();
+  applyEnv(vctx, cur.w, cur.h);
+}
+/* ---------- iluminação do ambiente (estúdio, dia, noite, garagem) ---------- */
+const ENV_LABEL = { studio: 'Estúdio', day: 'Dia', night: 'Noite', garage: 'Garagem' };
+function applyEnv(x, w, h) {
+  const e = state.env; if (!e || e === 'studio') return;
+  x.save();
+  if (e === 'day') {
+    x.globalCompositeOperation = 'soft-light'; x.fillStyle = 'rgba(255,236,200,0.55)'; x.fillRect(0, 0, w, h);
+    x.globalCompositeOperation = 'screen'; let g = x.createLinearGradient(0, 0, 0, h); g.addColorStop(0, 'rgba(190,220,255,0.30)'); g.addColorStop(.6, 'rgba(255,245,225,0.10)'); g.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = g; x.fillRect(0, 0, w, h);
+  } else if (e === 'night') {
+    x.globalCompositeOperation = 'multiply'; x.fillStyle = 'rgba(52,70,118,0.62)'; x.fillRect(0, 0, w, h);
+    x.globalCompositeOperation = 'screen';
+    let g = x.createRadialGradient(w * .22, h * .05, 0, w * .22, h * .05, w * .55); g.addColorStop(0, 'rgba(255,196,120,0.38)'); g.addColorStop(1, 'rgba(255,196,120,0)'); x.fillStyle = g; x.fillRect(0, 0, w, h);
+    g = x.createRadialGradient(w * .85, h * .15, 0, w * .85, h * .15, w * .4); g.addColorStop(0, 'rgba(120,180,255,0.22)'); g.addColorStop(1, 'rgba(120,180,255,0)'); x.fillStyle = g; x.fillRect(0, 0, w, h);
+  } else if (e === 'garage') {
+    x.globalCompositeOperation = 'multiply'; x.fillStyle = 'rgba(205,215,220,0.55)'; x.fillRect(0, 0, w, h);
+    x.globalCompositeOperation = 'screen'; let g = x.createLinearGradient(0, 0, 0, h * .55); g.addColorStop(0, 'rgba(235,245,255,0.30)'); g.addColorStop(1, 'rgba(235,245,255,0)'); x.fillStyle = g; x.fillRect(0, 0, w, h);
+  }
+  x.restore();
 }
 const tintC = mk(1, 1);
 function tint(mask, col) {
@@ -2151,7 +2389,9 @@ function wandAt(px, py, subtract) {
   const d = photo.px, s = (py * w + px) * 4, r0 = d[s], g0 = d[s + 1], b0 = d[s + 2];
   const thr = Math.pow(state.tol * 3.2, 2), seen = new Uint8Array(w * h), reg = new Uint8Array(w * h), st = [py * w + px];
   seen[py * w + px] = 1;
-  const ok = i => { const j = i * 4, dr = d[j] - r0, dg = d[j + 1] - g0, db = d[j + 2] - b0; return dr * dr * .9 + dg * dg * 1.2 + db * db * .9 <= thr; };
+  // compara mais a COR (croma) do que o brilho: a pintura do carro tem reflexos e sombras
+  const L0 = (r0 + g0 + b0) / 3, c0r = r0 - L0, c0g = g0 - L0, c0b = b0 - L0;
+  const ok = i => { const j = i * 4, L = (d[j] + d[j + 1] + d[j + 2]) / 3, dr = d[j] - L - c0r, dg = d[j + 1] - L - c0g, db = d[j + 2] - L - c0b, dL = L - L0; return (dr * dr + dg * dg + db * db) * 1.6 + dL * dL * .6 <= thr; };
   let n = 0;
   while (st.length) {
     const i = st.pop(); reg[i] = 1; n++;
@@ -2306,6 +2546,7 @@ function estimate() {
     else if (Z.mode === 'partial') items.push({ k: 'A', label: sc.accentLabel, m: mA, lin: t.partial * (f ? 1.25 : 1) });
     else { items.push({ k: 'A', label: sc.mainLabel, m: mA, lin: (t.full - t.partial * .8) * (f ? 1.32 : 1) }); items.push({ k: 'B', label: sc.accentLabel, m: mB, lin: t.partial * (f ? 1.25 : 1) }); }
     if (Z.S) items.push({ k: 'S', label: 'Faixas ' + STRIPE_LABEL[state.stripes], m: mS, lin: t.stripes[state.stripes] || 1 });
+    if (Z.blackout) items.push({ k: 'K', label: 'Blackout (cromados e detalhes)', m: MATERIALS.find(m => m.id === BLACK) || mA, lin: state.scene === 'suv' ? 2 : 1.6 });
     if (Z.mode !== 'partial' && f) warns.push('Para envelopamento completo de veículos, prefira bobina de 1,52 m. Capô e teto ficam sem emenda.');
   } else {
     const d = state.dims[state.scene]; const hasB = state.scene !== 'photo' || photo.hasB;
@@ -2317,7 +2558,7 @@ function estimate() {
   }
   items.forEach(it => it.lin = up1(it.lin));
   const used = items.map(i => i.m);
-  if (sc.exterior) for (const m of new Set(used)) { const L = lineById(m.line); if (!L.ext) warns.push(`${m.name} (linha ${L.short}) é indicada para uso interno. Para ${sc.vehicle ? 'veículos' : 'áreas externas'}, prefira Tuning Ultra, Fosco & Acetinado ou Especiais.`); }
+  if (sc.exterior) for (const m of new Set(used)) { const L = lineById(m.line); if (!L.ext) warns.push(`${m.name} (linha ${L.short}) é indicada para uso interno. Para ${sc.vehicle ? 'veículos' : 'áreas externas'}, prefira a linha Alltak Wraps.`); }
   if (used.some(m => m.line === 'decor') && b > 1.3) warns.push('A linha Decor é normalmente comercializada em bobina de 1,22 m. Confirme a disponibilidade com o distribuidor.');
   return { items, total: up1(items.reduce((s, i) => s + i.lin, 0)), warns, piece };
 }
@@ -2335,8 +2576,17 @@ function quoteCalc(e = estimate()) {
    ===================================================================== */
 function buildScenes() {
   const box = $('#scenes'); box.innerHTML = '';
+  const photoCard = () => {
+    const g = document.createElement('div'); g.className = 'scenes';
+    const p = document.createElement('button'); p.className = 'scene-card photo' + (PUBLIC ? ' big' : ''); p.dataset.s = 'photo';
+    p.innerHTML = PUBLIC ? '<div class="ph" id="photoThumb">📷</div><span>Simular com a minha foto<small id="photoSub">Do seu carro, parede, porta ou móvel</small></span>' : '<div class="ph" id="photoThumb">⤒</div><span>Foto do cliente<small id="photoSub">Enviar do computador ou celular</small></span>';
+    p.onclick = () => { if (!photo.surf) $('#fileIn').click(); else goScene('photo'); };
+    g.appendChild(p); return g;
+  };
+  if (PUBLIC) { box.appendChild(photoCard()); const h = document.createElement('div'); h.className = 'sgroup'; h.style.cssText = 'margin-top:14px;color:var(--mute)'; h.textContent = 'Ou escolha um modelo pronto'; box.appendChild(h); }
   for (const [g, ids] of SCENE_GROUPS) {
-    const h = document.createElement('div'); h.className = 'sgroup'; h.textContent = g; box.appendChild(h);
+    if (PUBLIC && g === 'Comercial') continue;
+    { const h = document.createElement('div'); h.className = 'sgroup'; h.textContent = PUBLIC ? ({ 'Veículos': 'Carro e moto', 'Residencial': 'Para sua casa (Alltak Decor)' }[g] || g) : g; box.appendChild(h); }
     const grid = document.createElement('div'); grid.className = 'scenes';
     for (const id of ids) {
       const sc = SCENES[id], b = document.createElement('button'); b.className = 'scene-card'; b.dataset.s = id; b.title = sc.full;
@@ -2347,36 +2597,85 @@ function buildScenes() {
     }
     box.appendChild(grid);
   }
-  const g = document.createElement('div'); g.className = 'scenes';
-  const p = document.createElement('button'); p.className = 'scene-card photo'; p.dataset.s = 'photo';
-  p.innerHTML = '<div class="ph" id="photoThumb">⤒</div><span>Foto do cliente<small id="photoSub">Enviar do computador ou celular</small></span>';
-  p.onclick = () => { if (!photo.surf) $('#fileIn').click(); else goScene('photo'); };
-  g.appendChild(p); box.appendChild(g);
+  if (!PUBLIC) box.appendChild(photoCard());
 }
 function goScene(id) {
+  const before = catContext();
   state.scene = id; state.edit = false; state.view = 'normal';
+  const after = catContext();
+  if (PUBLIC && before !== after) {
+    state._ctxMat = state._ctxMat || {}; state._ctxMat[before] = { A: state.mats.A, fA: state.fin.A };
+    const saved = state._ctxMat[after];
+    if (saved) { state.mats.A = saved.A; state.fin.A = saved.fA; }
+    else if (after === 'casa' && matById(state.mats.A).line !== 'decor' && MATERIALS.some(m => m.id === 'de-carvalho')) { state.mats.A = 'de-carvalho'; state.fin.A = 'satin'; state.mats.B = 'de-carrara'; state.fin.B = 'gloss'; }
+    else if (after === 'veic' && !lineById(matById(state.mats.A).line).ext) { state.mats.A = DEFAULT_A; state.fin.A = 'gloss'; state.mats.B = BLACK; state.fin.B = 'gloss'; }
+    state.compare = false; state._bodyBefore = null;
+  }
+  if (catKey !== catContext() + MATERIALS.length) { setCatContext(); buildCatalog(); }
   const sc = curScene();
   if (!sc.vehicle && state.mode === 'partial') state.mode = 'full';
   if (state.target === 'S' && !sc.vehicle) state.target = 'A';
   if (state.target === 'B' && state.mode !== 'duo') state.target = 'A';
   render();
 }
+let catKey = '';
+const catContext = () => state.scene === 'photo' ? 'all' : (SCENES[state.scene] && SCENES[state.scene].vehicle ? 'veic' : (SCENES[state.scene] && SCENES[state.scene].group === 'res' ? 'casa' : 'all'));
+const cat = { line: 'wraps', fam: 'all', q: '' };
+function catLineAllowed(L) { return !(PUBLIC && catContext() === 'veic' && !L.ext); }
+function rollThumb(m) {
+  if (m._roll) return m._roll;
+  const W = 180, H = 150, c = mk(W, H), x = c.getContext('2d');
+  x.fillStyle = lg(x, 0, 0, W, H, [[0, '#55585e'], [.5, '#3a3c41'], [1, '#232428']]); x.fillRect(0, 0, W, H);
+  x.fillStyle = 'rgba(255,255,255,0.05)'; for (let i = 0; i < 6; i++) { x.beginPath(); x.arc(30 + i * 30, 120 - i * 8, 60, 0, TAU); x.fill(); }
+  const rx = 62, rw = 56, ry = 16, t = mk(rw, H), tc = t.getContext('2d');
+  tc.putImageData(genTexture(m, rw, H, THUMB_U[m.type] || 1), 0, 0);
+  x.drawImage(t, rx, ry);
+  x.fillStyle = lg(x, rx, 0, rx + rw, 0, [[0, 'rgba(0,0,0,0.62)'], [.18, 'rgba(0,0,0,0.12)'], [.32, 'rgba(255,255,255,0.32)'], [.42, 'rgba(255,255,255,0.05)'], [.75, 'rgba(0,0,0,0.25)'], [1, 'rgba(0,0,0,0.7)']]);
+  x.fillRect(rx, ry, rw, H);
+  if (m.finish === 'matte') { x.fillStyle = 'rgba(128,128,128,0.10)'; x.fillRect(rx, ry, rw, H); }
+  x.fillStyle = lg(x, rx, 0, rx + rw, 0, [[0, 'rgba(255,255,255,0.1)'], [.5, 'rgba(255,255,255,0.35)'], [1, 'rgba(255,255,255,0.1)']]);
+  x.beginPath(); x.ellipse(rx + rw / 2, ry, rw / 2, 4, 0, 0, TAU); x.fill();
+  if (logoImg.complete && logoImg.naturalWidth) { x.globalAlpha = .55; x.drawImage(logoImg, W - 52, 9, 44, 44 * logoImg.naturalHeight / logoImg.naturalWidth); x.globalAlpha = 1; }
+  return (m._roll = c.toDataURL('image/png'));
+}
+function setCatContext() {
+  const ctx = catContext();
+  cat.line = ctx === 'veic' ? 'wraps' : ctx === 'casa' ? (MATERIALS.some(m => m.line === 'decor') ? 'decor' : 'all') : 'all';
+  cat.fam = 'all';
+}
 function buildCatalog() {
-  const box = $('#catalog'); box.innerHTML = '';
-  for (const L of LINES) {
-    const mats = MATERIALS.filter(m => m.line === L.id); if (!mats.length) continue;
-    const sec = document.createElement('div'); sec.className = 'line';
-    sec.innerHTML = `<div class="line-h"><b>${esc(L.name)}</b><small>${fmt(L.bobina, 2)} m · ${L.ext ? 'Ext/Int' : 'Interno'}</small></div><p>${esc(L.desc)}</p>`;
-    const g = document.createElement('div'); g.className = 'sws';
-    for (const m of mats) {
-      const b = document.createElement('button'); b.className = 'sw f-' + m.finish; b.dataset.m = m.id; b.title = `${L.short} · ${m.name}`;
-      const ch = document.createElement('span'); ch.className = 'chip'; const c = mk(96, 96); paintThumb(c, m); ch.appendChild(c);
-      const bd = document.createElement('span'); bd.className = 'bd';
-      const em = document.createElement('em'); em.textContent = m.name;
-      b.append(bd, ch, em); b.onclick = () => pickMaterial(m.id); g.appendChild(b);
-    }
-    sec.appendChild(g); box.appendChild(sec);
+  catKey = catContext() + MATERIALS.length;
+  const lines = LINES.filter(L => catLineAllowed(L) && MATERIALS.some(m => m.line === L.id));
+  if (cat.line !== 'all' && !lines.some(L => L.id === cat.line)) cat.line = 'all';
+  const tabs = $('#catTabs'); tabs.innerHTML = '';
+  for (const t of [{ id: 'all', short: 'Todas' }, ...lines]) {
+    const b = document.createElement('button'); b.className = 'ct' + (cat.line === t.id ? ' on' : ''); b.textContent = t.short;
+    b.onclick = () => { cat.line = t.id; cat.fam = 'all'; buildCatalog(); updateUI(); }; tabs.appendChild(b);
   }
+  const inLine = MATERIALS.filter(m => (cat.line === 'all' ? lines.some(L => L.id === m.line) : m.line === cat.line));
+  const fams = [...new Set(inLine.map(m => m.family || 'Outras'))].sort((a, b) => a.localeCompare(b, 'pt-BR'));
+  if (cat.fam !== 'all' && !fams.includes(cat.fam)) cat.fam = 'all';
+  const fb = $('#catFams'); fb.innerHTML = '';
+  for (const f of ['all', ...fams]) {
+    const b = document.createElement('button'); b.className = 'cf' + (cat.fam === f ? ' on' : ''); b.textContent = f === 'all' ? 'Todas as famílias' : f;
+    if (FAMILY_DESC[f]) b.title = FAMILY_DESC[f];
+    b.onclick = () => { cat.fam = f; buildCatalog(); updateUI(); }; fb.appendChild(b);
+  }
+  const q = normTxt(cat.q);
+  const hit = m => normTxt(m.name).includes(q) || normTxt(m.code).includes(q) || normTxt(m.family).includes(q) || normTxt(lineById(m.line).name).includes(q);
+  const list = q ? MATERIALS.filter(m => lines.some(L => L.id === m.line) && hit(m)) : inLine.filter(m => cat.fam === 'all' || (m.family || 'Outras') === cat.fam);
+  $('#catCount').textContent = q ? `${list.length} ${list.length === 1 ? 'cor encontrada' : 'cores encontradas'} em todas as linhas` : `${list.length} ${list.length === 1 ? 'cor' : 'cores'}`;
+  const box = $('#catalog'); box.innerHTML = '';
+  for (const m of list) {
+    const b = document.createElement('button'); b.className = 'sw'; b.dataset.m = m.id; b.title = `${lineById(m.line).name} · ${m.family || ''} · ${m.name}${m.code ? ' · ' + m.code : ''}`;
+    const ph = document.createElement('span'); ph.className = 'chip';
+    const img = new Image(); img.alt = ''; img.loading = 'lazy'; img.src = rollThumb(m); ph.appendChild(img);
+    const bd = document.createElement('span'); bd.className = 'bd';
+    const em = document.createElement('em'); em.textContent = m.name;
+    const sm = document.createElement('small'); sm.textContent = m.code ? 'Cód. ' + m.code : (m.demo ? 'exemplo' : (m.family || '—'));
+    b.append(bd, ph, em, sm); b.onclick = () => pickMaterial(m.id); box.appendChild(b);
+  }
+  if (!list.length) box.innerHTML = '<div class="emptyl" style="grid-column:1/-1">Nenhuma cor encontrada.</div>';
 }
 function pickMaterial(id) {
   const m = matById(id);
@@ -2443,26 +2742,29 @@ function buildEstInputs() {
 let estKey = '', quoteKey = '';
 function updateFicha() {
   const m = matById(state.mats.A), L = lineById(m.line), Z = zonesFor(), sc = curScene();
-  $('#specLine').textContent = L.name; $('#specName').textContent = m.name;
+  $('#specLine').textContent = L.name + (m.family ? ' · ' + m.family : ''); $('#specName').textContent = m.name;
   $('#specFinish').textContent = FIN_LABEL[state.fin.A]; $('#specType').textContent = TYPE_LABEL[m.type] || m.type;
-  $('#kvLine').textContent = L.short; $('#kvUso').textContent = m.uso || L.uso; $('#kvAplic').textContent = L.aplic;
+  $('#kvLine').textContent = [m.family, m.code ? 'cód. ' + m.code : (m.demo ? 'exemplo' : '')].filter(Boolean).join(' · ') || L.short; $('#kvUso').textContent = m.uso || L.uso; $('#kvAplic').textContent = L.aplic;
   paintThumb($('#specThumb'), m);
   $$('#bobSeg button').forEach(b => b.classList.toggle('on', parseFloat(b.dataset.v) === state.bobina));
   const ex = [];
   if (Z.B) ex.push(['B', `Cor 2 (${sc.accentLabel.toLowerCase()}): <b>${esc(lineById(Z.B.m.line).short)} · ${esc(Z.B.m.name)}</b> · ${FIN_LABEL[Z.B.fin]}`, Z.B.m]);
   if (Z.S) ex.push(['S', `Faixas ${STRIPE_LABEL[state.stripes].toLowerCase()}: <b>${esc(Z.S.m.name)}</b> · ${FIN_LABEL[Z.S.fin]}`, Z.S.m]);
+  const real = $('#specReal');
+  if (m.foto || m.url) { real.innerHTML = `${m.foto ? `<img src="${esc(m.foto)}" alt="" loading="lazy" onerror="this.remove()">` : ''}<div>${m.url ? `<a href="${esc(m.url)}" target="_blank" rel="noopener">Ver a película real na loja ↗</a>` : '<b style="font-size:12.5px">Amostra real</b>'}<small>Foto do produto. A simulação é ilustrativa.</small></div>`; real.classList.add('on'); }
+  else { real.innerHTML = ''; real.classList.remove('on'); }
   $('#specExtra').innerHTML = ex.map(([k, t, mm]) => `<div><span class="d" style="background:${swatchCss(mm)}"></span><span>${t}</span></div>`).join('');
   const ek = state.scene + '|' + (state.scene === 'photo' ? photo.hasB : '');
   if (ek !== estKey) { buildEstInputs(); estKey = ek; }
   const e = estimate();
-  const col = { A: '#38bdf8', B: '#f59e0b', S: '#f472b6' };
+  const col = { A: '#38bdf8', B: '#f59e0b', S: '#f472b6', K: '#9ca3af' };
   $('#estItems').innerHTML = e.items.map(it => `<div class="it"><span class="d" style="background:${col[it.k]}"></span><span class="n" title="${esc(it.label)} · ${esc(it.m.name)}">${esc(it.label)} · ${esc(it.m.name)}</span><b>${fmt(it.lin)} m</b></div>`).join('');
   $('#estLin').textContent = fmt(e.total);
   $('#estSub').textContent = `${e.piece} · bobina ${fmt(state.bobina, 2)} m · ≈ ${fmt(e.total * state.bobina)} m² de material` + (sc.vehicle ? ' · média de mercado com sobra' : ' · inclui sangria e ~10% de perda');
   const w = $('#warn'); w.innerHTML = e.warns.map(t => '⚠ ' + esc(t)).join('<br>'); w.classList.toggle('on', !!e.warns.length);
   updateQuote(e);
   const dis = state.scene === 'photo' && (!photo.surf || state.edit);
-  ['#btnPng', '#btnWa', '#btnPdf'].forEach(s => $(s).disabled = dis);
+  ['#btnPng', '#btnWa', '#btnPdf', '#btnLead'].forEach(s => $(s).disabled = dis);
   $('#waOpen').href = 'https://wa.me/?text=' + encodeURIComponent(summaryText(e));
 }
 function updateQuote(e) {
@@ -2490,6 +2792,42 @@ function updateQuote(e) {
   $('#qTot').textContent = q.priced ? brl(q.total) : 'Preencha os preços';
   $('#qTot').style.fontSize = q.priced ? '' : '12px';
 }
+function buildPkgs() {
+  const sc = curScene(), Z = zonesFor(), box = $('#pkgs'); box.innerHTML = '';
+  const pr = k => +(SITE_CONFIG.precos || {})[k] || 0;
+  const items = [{ id: 'completo', label: state.scene === 'photo' ? 'Uma cor' : 'Completo', sub: state.scene === 'photo' ? 'toda a área marcada' : (sc.vehicle ? 'carro inteiro' : 'toda a área'), on: Z.mode === 'full' }];
+  if (sc.vehicle) items.push({ id: 'parcial', label: sc.pkgPartial || 'Parcial', sub: sc.accentLabel.toLowerCase(), on: Z.mode === 'partial' });
+  items.push({ id: 'duo', label: 'Duas cores', sub: `${sc.mainLabel} + ${sc.accentLabel}`.toLowerCase(), on: Z.mode === 'duo' });
+  if (sc.vehicle && sc.blackout) items.push({ id: 'blackout', label: 'Blackout', sub: 'cromados e detalhes em preto', on: !!state.blackout, tog: true });
+  if (sc.vehicle) items.push({ id: 'faixas', label: 'Faixas', sub: 'esportivas', on: state.stripes !== 'none', tog: true });
+  for (const it of items) {
+    const b = document.createElement('button'); b.className = 'pkg' + (it.tog ? ' tog' : '') + (it.on ? ' on' : '');
+    const price = pr(it.id === 'parcial' ? 'parcial' : it.id);
+    b.innerHTML = `${it.tog ? (it.on ? '✓ ' : '+ ') : ''}${esc(it.label)}<small>${price ? 'a partir de ' + brl(price) : esc(it.sub)}</small>`;
+    b.onclick = () => applyPkg(it.id); box.appendChild(b);
+  }
+}
+function applyPkg(id) {
+  const sc = curScene(), has = mid => MATERIALS.some(m => m.id === mid);
+  if (id === 'completo') { if (state._bodyBefore) { state.mats.A = state._bodyBefore; state.fin.A = matById(state._bodyBefore).finish; state._bodyBefore = null; } state.mode = 'full'; state.target = 'A'; }
+  else if (id === 'parcial') {
+    if (state.mode !== 'partial' && !sc.pkgKeepColor && has(BLACK)) { state._bodyBefore = state.mats.A; state.mats.A = BLACK; state.fin.A = 'gloss'; }
+    state.mode = 'partial'; state.target = 'A';
+    toast(sc.pkgKeepColor ? 'Escolha no catálogo a cor do tanque.' : 'Teto e retrovisores em preto brilhante (Gloss Obsidian). Toque em outra película para trocar a cor.');
+  }
+  else if (id === 'duo') {
+    if (state._bodyBefore) { state.mats.A = state._bodyBefore; state.fin.A = matById(state._bodyBefore).finish; state._bodyBefore = null; }
+    if (state.mats.B === state.mats.A && has(BLACK)) { state.mats.B = state.mats.A === BLACK ? WHITE : BLACK; state.fin.B = matById(state.mats.B).finish; }
+    state.mode = 'duo'; state.target = 'B';
+    toast(state.scene === 'photo' ? 'Duas cores: marque a Área 2 em “Editar áreas” e escolha a cor 2 no catálogo.' : `Agora escolha no catálogo a cor 2 para ${sc.accentLabel.toLowerCase()}.`);
+  }
+  else if (id === 'blackout') { state.blackout = !state.blackout; }
+  else if (id === 'faixas') {
+    if (state.stripes === 'none') { state.stripes = 'racing'; state.target = 'S'; toast('Faixas ativadas: escolha a cor das faixas no catálogo.'); }
+    else { state.stripes = 'none'; if (state.target === 'S') state.target = 'A'; }
+  }
+  render();
+}
 function updateUI() {
   const sc = curScene(), Z = zonesFor(), m = matById(state.mats.A);
   $$('#scenes .scene-card').forEach(b => b.classList.toggle('on', b.dataset.s === state.scene));
@@ -2504,7 +2842,9 @@ function updateUI() {
   $$('#modeSeg button').forEach(b => b.classList.toggle('on', b.dataset.v === Z.mode));
   $$('#finishSeg button').forEach(b => b.classList.toggle('on', b.dataset.v === state.fin[state.target]));
   $$('#pFinish button').forEach(b => b.classList.toggle('on', b.dataset.v === state.fin.A));
-  buildTargets();
+  buildTargets(); buildPkgs();
+  $$('#envSeg button').forEach(b => b.classList.toggle('on', b.dataset.v === state.env));
+  const bo = $('#boBtn'); bo.hidden = !(sc.vehicle && sc.blackout); bo.classList.toggle('on', !!state.blackout);
   $('#targetBar').hidden = state.compare || (state.scene === 'photo' && state.edit);
   $('#cmpBar').hidden = !state.compare;
   $('#btnCompare').classList.toggle('on', state.compare);
@@ -2550,8 +2890,8 @@ function summaryText(e = estimate()) {
   const lines = ['*Alltak Studio Preview · Resumo Técnico*'];
   if (state.quote.cliente) lines.push(`👤 *Cliente:* ${state.quote.cliente}`);
   lines.push('', `📍 *Aplicação:* ${sceneDesc()}`, `🧭 *Modo:* ${MODE_LABEL(Z.mode)}${Z.S ? ' + faixas ' + STRIPE_LABEL[state.stripes].toLowerCase() : ''}`, '');
-  const finOf = k => FIN_LABEL[k === 'A' ? state.fin.A : k === 'B' ? state.fin.B : state.fin.S];
-  for (const it of e.items) lines.push(`🎨 *${it.label}:* ${L(it.m).name} · ${it.m.name} (${finOf(it.k)}) · *${fmt(it.lin)} m*`);
+  const finOf = k => k === 'K' ? 'Alto Brilho' : FIN_LABEL[k === 'A' ? state.fin.A : k === 'B' ? state.fin.B : state.fin.S];
+  for (const it of e.items) lines.push(`🎨 *${it.label}:* ${L(it.m).name} · ${it.m.name}${it.m.code ? ' · cód. ' + it.m.code : ''} (${finOf(it.k)}) · *${fmt(it.lin)} m*`);
   lines.push('', `📐 *Bobina:* ${fmt(state.bobina, 2)} m`, `🏷️ *Uso:* ${matById(state.mats.A).uso || L(matById(state.mats.A)).uso}`, `📏 *Metragem total estimada:* ${fmt(e.total)} m lineares (≈ ${fmt(e.total * state.bobina)} m²)`);
   if (q.priced) { lines.push(''); q.rows.forEach(r => r.price && lines.push(`💲 ${r.m.name}: ${fmt(r.lin)} m × ${brl(r.price)} = ${brl(r.sub)}`)); if (q.labor) lines.push(`🛠️ Mão de obra: ${brl(q.labor)}`); if (q.disc) lines.push(`🏷️ Desconto: ${q.disc}%`); lines.push(`💰 *Total estimado: ${brl(q.total)}*`); }
   if (e.warns.length) lines.push('', '⚠️ ' + e.warns.join(' '));
@@ -2567,7 +2907,7 @@ async function copyText(t) {
 function drawSeal(x, W, H, t1, t2) {
   const u = Math.max(W, H * 1.6) / 1200, showRev = cfg.seal && (cfg.nome || cfg.logo);
   x.textBaseline = 'alphabetic'; x.textAlign = 'left';
-  x.font = `700 ${13 * u}px ${FONT}`; const w1 = x.measureText(t1).width; x.font = `500 ${11 * u}px ${FONT}`; const w2 = x.measureText(t2).width;
+  x.font = `800 ${17 * u}px ${FONT_T}`; const w1 = x.measureText(t1).width; x.font = `500 ${11 * u}px ${FONT}`; const w2 = x.measureText(t2).width;
   const rv = showRev ? [cfg.nome, cfg.fone].filter(Boolean).join(' · ') : '';
   const w3 = rv ? x.measureText(rv).width + (cfg.logo && revImg.complete && revImg.naturalWidth ? 40 * u : 0) : 0;
   const lw = 92 * u, lh = lw * (logoImg.naturalHeight / logoImg.naturalWidth || .25);
@@ -2576,7 +2916,7 @@ function drawSeal(x, W, H, t1, t2) {
   x.strokeStyle = 'rgba(255,255,255,0.14)'; x.lineWidth = u; x.stroke();
   if (logoImg.complete) x.drawImage(logoImg, bx + 12 * u, by + 14 * u, lw, lh);
   const tx = bx + lw + 26 * u;
-  x.fillStyle = '#fff'; x.font = `700 ${13 * u}px ${FONT}`; x.fillText(t1, tx, by + 24 * u);
+  x.fillStyle = '#fff'; x.font = `800 ${17 * u}px ${FONT_T}`; x.fillText(t1, tx, by + 24 * u);
   x.fillStyle = '#a9b3c3'; x.font = `500 ${11 * u}px ${FONT}`; x.fillText(t2, tx, by + 41 * u);
   if (rv) {
     let rx = tx;
@@ -2595,15 +2935,16 @@ function exportCanvas(withSplit) {
   }
   if (withSplit) {
     const sx = Math.round(state.split * D.w);
-    x.drawImage(D.base, 0, 0); x.save(); x.beginPath(); x.rect(sx, 0, D.w - sx, D.h); x.clip(); x.drawImage(afterC, 0, 0); x.restore();
+    x.drawImage(D.base, 0, 0); x.save(); x.beginPath(); x.rect(sx, 0, D.w - sx, D.h); x.clip(); x.drawImage(afterC, 0, 0); x.restore(); applyEnv(x, D.w, D.h);
     x.fillStyle = '#fff'; x.fillRect(sx - 1.5 * u, 0, 3 * u, D.h);
-    const pill = (t, px, col, align) => { x.font = `800 ${13 * u}px ${FONT}`; const tw = x.measureText(t).width + 22 * u, X = align === 'r' ? px - tw : px; x.fillStyle = 'rgba(14,16,19,0.75)'; rr(x, X, 16 * u, tw, 28 * u, 14 * u); x.fill(); x.fillStyle = col; x.textBaseline = 'middle'; x.fillText(t, X + 11 * u, 30.5 * u); x.textBaseline = 'alphabetic'; };
+    const pill = (t, px, col, align) => { x.font = `800 ${16 * u}px ${FONT_T}`; const tw = x.measureText(t).width + 22 * u, X = align === 'r' ? px - tw : px; x.fillStyle = 'rgba(14,16,19,0.75)'; rr(x, X, 16 * u, tw, 28 * u, 14 * u); x.fill(); x.fillStyle = col; x.textBaseline = 'middle'; x.fillText(t, X + 11 * u, 30.5 * u); x.textBaseline = 'alphabetic'; };
     if (state.split > .1) pill('ANTES', 16 * u, '#fff'); if (state.split < .9) pill('DEPOIS', D.w - 16 * u, '#38bdf8', 'r');
-  } else x.drawImage(afterC, 0, 0);
+  } else { x.drawImage(afterC, 0, 0); applyEnv(x, D.w, D.h); }
   let t1 = `${L.name} · ${m.name}`;
+  if (Z.blackout) t1 += ' · blackout';
   if (Z.B) t1 += ` + ${Z.B.m.name}`;
   if (Z.S) t1 += ` · faixas ${Z.S.m.name}`;
-  drawSeal(x, D.w, D.h, t1, `${FIN_LABEL[state.fin.A]} · Simulação ilustrativa`);
+  drawSeal(x, D.w, D.h, t1, `${FIN_LABEL[state.fin.A]}${state.env !== 'studio' ? ' · luz ' + ENV_LABEL[state.env].toLowerCase() : ''} · Simulação ilustrativa`);
   return c;
 }
 function downloadBlob(blob, name) { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); }
@@ -2618,11 +2959,11 @@ function makeProposal() {
   const e = estimate(), q = quoteCalc(e), Z = zonesFor(), now = new Date();
   const val = new Date(now.getTime() + (+cfg.validade || 7) * 864e5);
   const num = 'AS-' + now.toISOString().slice(2, 10).replace(/-/g, '') + '-' + String(now.getHours()).padStart(2, '0') + String(now.getMinutes()).padStart(2, '0');
-  const finOf = k => FIN_LABEL[state.fin[k]];
+  const finOf = k => k === 'K' ? 'Alto Brilho' : FIN_LABEL[state.fin[k]];
   const imgs = state.compare
     ? `<div class="imgs one"><figure><img src="${jpegOf(cmpC, 1600)}"><figcaption>Comparativo de películas</figcaption></figure></div>`
     : `<div class="imgs"><figure><img src="${jpegOf(cur.base)}"><figcaption>Antes</figcaption></figure><figure><img src="${jpegOf(afterC)}"><figcaption>Depois · simulação</figcaption></figure></div>`;
-  const specRows = e.items.map(it => { const L = lineById(it.m.line); return `<tr><td>${esc(it.label)}</td><td>${esc(L.name)}</td><td><b>${esc(it.m.name)}</b></td><td>${finOf(it.k)}</td><td>${esc(TYPE_LABEL[it.m.type] || it.m.type)}</td><td>${esc(it.m.uso || L.uso)}</td><td class="r">${fmt(it.lin)} m</td></tr>`; }).join('');
+  const specRows = e.items.map(it => { const L = lineById(it.m.line); return `<tr><td>${esc(it.label)}</td><td>${esc(L.name)}</td><td><b>${esc(it.m.name)}</b>${it.m.code ? '<br><small>Cód. ' + esc(it.m.code) + '</small>' : ''}</td><td>${finOf(it.k)}</td><td>${esc(TYPE_LABEL[it.m.type] || it.m.type)}</td><td>${esc(it.m.uso || L.uso)}</td><td class="r">${fmt(it.lin)} m</td></tr>`; }).join('');
   const qRows = q.priced
     ? q.rows.map(r => `<tr><td>${esc(r.m.name)} · ${esc(r.label)}</td><td class="r">${fmt(r.lin)} m</td><td class="r">${r.price ? brl(r.price) : '—'}</td><td class="r">${r.price ? brl(r.sub) : '—'}</td></tr>`).join('') +
       (q.labor ? `<tr><td colspan="3">Mão de obra / aplicação</td><td class="r">${brl(q.labor)}</td></tr>` : '') +
@@ -2651,6 +2992,60 @@ function makeProposal() {
   });
   toast('Na janela de impressão, escolha “Salvar como PDF”.');
 }
+/* ---------- pedido de orçamento do cliente (modo site) ---------- */
+function leadText() {
+  const Z = zonesFor(), sc = curScene(), L = m => lineById(m.line), ld = state.lead;
+  const isCar = state.scene !== 'photo' && SCENES[state.scene] && SCENES[state.scene].vehicle;
+  const veic = state.scene === 'photo' ? 'Minha foto (imagem em anexo)' : sceneDesc() + ' (modelo do simulador)';
+  const lines = [`Olá! ${ld.nome ? 'Sou ' + ld.nome + ' e f' : 'F'}iz uma simulação no simulador de envelopamento da ${SITE_CONFIG.nome || 'Alltak'} ${isCar ? '🚗' : '🏠'}`, ''];
+  if (ld.carro) lines.push(`• ${isCar ? 'Meu carro' : 'O que quero envelopar'}: ${ld.carro}`);
+  if (ld.cidade || ld.uf) lines.push(`• Cidade: ${[ld.cidade, ld.uf].filter(Boolean).join(' / ')}`);
+  lines.push(`• Simulação: ${veic}`, `• Estilo: ${state.scene === 'photo' ? MODE_LABEL(Z.mode) : (Z.mode === 'partial' ? (sc.pkgPartial || 'Parcial') : MODE_LABEL(Z.mode))}${Z.blackout ? ' + blackout' : ''}${Z.S ? ' + faixas' : ''}`,
+    `• ${Z.mode === 'partial' ? sc.accentLabel : (Z.mode === 'duo' ? sc.mainLabel : 'Película')}: ${L(Z.A.m).name} · ${Z.A.m.name}${Z.A.m.code ? ' (cód. ' + Z.A.m.code + ')' : ''} · ${FIN_LABEL[Z.A.fin]}`);
+  if (Z.B) lines.push(`• ${sc.accentLabel}: ${L(Z.B.m).name} · ${Z.B.m.name}${Z.B.m.code ? ' (cód. ' + Z.B.m.code + ')' : ''} · ${FIN_LABEL[Z.B.fin]}`);
+  if (Z.S) lines.push(`• Faixas ${STRIPE_LABEL[state.stripes].toLowerCase()}: ${Z.S.m.name} (${FIN_LABEL[Z.S.fin]})`);
+  lines.push('', 'Gostaria de um orçamento.' + (ld.carro ? '' : (isCar ? ' Modelo e ano do carro: ' : ' Medidas aproximadas: ')));
+  return lines.join('\n');
+}
+function waLink(text, num) { const n = String(num || SITE_CONFIG.whatsapp || '').replace(/\D/g, ''); return (n ? `https://wa.me/${n}` : 'https://api.whatsapp.com/send') + '?text=' + encodeURIComponent(text); }
+const leadImageBlob = () => new Promise(r => { const c = exportCanvas($('#chkSplit').checked); if (!c) return r(null); c.toBlob(r, 'image/png'); });
+async function sendTo(num, nome) {
+  const w = window.open(waLink(leadText(), num), '_blank', 'noopener');
+  const blob = await leadImageBlob(); if (blob) downloadBlob(blob, 'minha-simulacao-alltak.png');
+  toast(`Abrimos a conversa${nome ? ' com ' + nome : ''} no WhatsApp. A imagem da simulação foi baixada: anexe-a na conversa.`);
+  if (!w) toast('Seu navegador bloqueou a janela. Toque de novo em “Enviar pelo WhatsApp”.');
+}
+async function shareLeadImage() {
+  const blob = await leadImageBlob(); if (!blob) return;
+  const file = new File([blob], 'minha-simulacao-alltak.png', { type: 'image/png' });
+  try { if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], text: leadText(), title: 'Minha simulação Alltak' }); return; } }
+  catch (err) { if (err && err.name === 'AbortError') return; }
+  downloadBlob(blob, file.name); toast('Imagem baixada.');
+}
+const normTxt = t => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+function openLead() {
+  const uf = $('#lUf'); if (uf.options.length < 2) UFS.forEach(u => uf.insertAdjacentHTML('beforeend', `<option>${u}</option>`));
+  $('#lNome').value = state.lead.nome; $('#lCidade').value = state.lead.cidade; uf.value = state.lead.uf; $('#lCarro').value = state.lead.carro;
+  const car = state.scene !== 'photo' ? !!(SCENES[state.scene] && SCENES[state.scene].vehicle) : true;
+  $('#lCarroLbl').textContent = state.scene === 'photo' ? 'O que você quer envelopar? (carro, parede, móvel…)' : car ? 'Seu carro (modelo e ano)' : 'O que você quer envelopar? (com medidas, se souber)';
+  $('#lCarro').placeholder = car && state.scene !== 'photo' ? 'Ex.: Onix 2022' : 'Ex.: parede da sala, 3 × 2,7 m';
+  $('#leadStep1').hidden = false; $('#leadStep2').hidden = true; openModal('#mLead');
+}
+function leadStep2() {
+  const ld = state.lead = { nome: $('#lNome').value.trim(), cidade: $('#lCidade').value.trim(), uf: $('#lUf').value, carro: $('#lCarro').value.trim() };
+  const aps = SITE_CONFIG.aplicadores || [];
+  if (aps.length && !ld.uf) { toast('Escolha seu estado para encontrarmos um aplicador perto de você.'); return; }
+  const city = aps.filter(a => a.uf === ld.uf && normTxt(a.cidade) === normTxt(ld.cidade)), inUf = aps.filter(a => a.uf === ld.uf);
+  const list = city.length ? city : inUf;
+  $('#leadMsg').textContent = list.length ? (city.length ? `Aplicadores que atendem ${ld.cidade}:` : `Ainda não temos aplicador cadastrado em ${ld.cidade || 'sua cidade'}, mas estes atendem ${ld.uf}:`) : 'Nossa equipe vai te atender pelo WhatsApp e indicar o aplicador mais próximo.';
+  const card = (a, central) => `<div class="ap"><div><b>${esc(a.nome)}</b><small>${central ? 'Atendimento central' : esc([a.cidade, a.uf].filter(Boolean).join(' / '))}</small></div><button class="btn lead" style="width:auto;margin:0;padding:9px 12px!important;font-size:13px!important" data-wa="${esc(a.whatsapp || '')}" data-n="${esc(a.nome)}">Enviar pelo WhatsApp</button></div>`;
+  let html = list.map(a => card(a, false)).join('');
+  if (!list.length || SITE_CONFIG.whatsapp) html += card({ nome: SITE_CONFIG.nome || 'Alltak', whatsapp: SITE_CONFIG.whatsapp }, true);
+  $('#apList').innerHTML = html;
+  $$('#apList [data-wa]').forEach(b => b.onclick = () => sendTo(b.dataset.wa, b.dataset.n));
+  $('#leadStep1').hidden = true; $('#leadStep2').hidden = false;
+}
+
 let toastT = null;
 function toast(t) { const el = $('#toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('on'), 3800); }
 
@@ -2664,18 +3059,23 @@ const inv = o => Object.fromEntries(Object.entries(o).map(([a, b]) => [b, a]));
 function baseURL() { if (cfg.url && /^https?:\/\//.test(cfg.url)) return cfg.url.split('?')[0]; return /^https?:/.test(location.protocol) ? location.origin + location.pathname : 'https://SEU-DOMINIO.com.br/alltak-studio-preview.html'; }
 function shareURL(over = {}) {
   const sc = over.scene || (state.scene === 'photo' ? 'car' : state.scene);
-  const p = new URLSearchParams({ cena: inv(P_SCENE)[sc], cor: over.cor || state.mats.A, acabamento: inv(P_FIN)[over.fin || state.fin.A] });
+  const cref = id => { const m = matById(id); return m.code || m.id; };
+  const p = new URLSearchParams({ cena: inv(P_SCENE)[sc], cor: cref(over.cor || state.mats.A), acabamento: inv(P_FIN)[over.fin || state.fin.A] });
   if (!over.cor) {
     if (state.mode !== 'full') p.set('modo', inv(P_MODE)[state.mode]);
-    if (state.mode === 'duo') p.set('cor2', state.mats.B);
-    if (state.stripes !== 'none' && SCENES[sc] && SCENES[sc].vehicle) { p.set('faixa', state.stripes); p.set('corfaixa', state.mats.S); }
+    if (state.mode === 'duo') p.set('cor2', cref(state.mats.B));
+    if (state.stripes !== 'none' && SCENES[sc] && SCENES[sc].vehicle) { p.set('faixa', state.stripes); p.set('corfaixa', cref(state.mats.S)); }
     p.set('bobina', state.bobina);
+    if (state.blackout) p.set('blackout', '1');
+    if (state.env !== 'studio') p.set('luz', { day: 'dia', night: 'noite', garage: 'garagem' }[state.env]);
   }
   return baseURL() + '?' + p.toString();
 }
 function applyExternal(o) {
   if (P_SCENE[o.cena] && o.cena !== 'foto') { state.scene = P_SCENE[o.cena]; state.edit = false; }
-  const has = id => MATERIALS.some(m => m.id === id);
+  const ref = r => { const m = matByRef(r); return m ? m.id : null; };
+  if (o.cor) o.cor = ref(o.cor); if (o.cor2) o.cor2 = ref(o.cor2); if (o.corfaixa) o.corfaixa = ref(o.corfaixa);
+  const has = id => !!id && MATERIALS.some(m => m.id === id);
   if (o.cor && has(o.cor)) { const m = matById(o.cor); state.mats.A = m.id; state.fin.A = m.finish; state.bobina = m.bobina || lineById(m.line).bobina; }
   if (o.cor2 && has(o.cor2)) { state.mats.B = o.cor2; state.fin.B = matById(o.cor2).finish; }
   if (o.corfaixa && has(o.corfaixa)) { state.mats.S = o.corfaixa; state.fin.S = matById(o.corfaixa).finish; }
@@ -2683,10 +3083,16 @@ function applyExternal(o) {
   if (P_MODE[o.modo] || ['full', 'partial', 'duo'].includes(o.modo)) state.mode = P_MODE[o.modo] || o.modo;
   if (['none', 'racing', 'lateral', 'inferior'].includes(o.faixa)) state.stripes = o.faixa;
   if ([1.22, 1.52].includes(+o.bobina)) state.bobina = +o.bobina;
+  const LUZ = { estudio: 'studio', dia: 'day', noite: 'night', garagem: 'garage' }; if (LUZ[o.luz] || ENV_LABEL[o.luz]) state.env = LUZ[o.luz] || o.luz;
+  if (o.blackout != null) state.blackout = o.blackout === true || o.blackout === '1' || o.blackout === 1;
   if (!curScene().vehicle && state.mode === 'partial') state.mode = 'full';
 }
+let PUBLIC = SITE_CONFIG.publico;
 function readParams() {
   const p = Object.fromEntries(new URLSearchParams(location.search));
+  if (p.revenda === '1') PUBLIC = false; if (p.publico === '1') PUBLIC = true;
+  if (p.whats) SITE_CONFIG.whatsapp = String(p.whats).replace(/\D/g, '');
+  document.body.classList.toggle('public', PUBLIC);
   if (p.embed === '1') document.body.classList.add('embed');
   applyExternal(p);
   return p;
@@ -2695,7 +3101,7 @@ function statePayload() {
   const e = estimate(), q = quoteCalc(e), Z = zonesFor();
   const it = (k, z) => z && { area: k, id: z.m.id, linha: lineById(z.m.line).name, nome: z.m.name, tipo: z.m.type, acabamento: z.fin };
   return {
-    cena: inv(P_SCENE)[state.scene], modo: inv(P_MODE)[Z.mode], faixa: Z.S ? state.stripes : null,
+    cena: inv(P_SCENE)[state.scene], modo: inv(P_MODE)[Z.mode], faixa: Z.S ? state.stripes : null, blackout: Z.blackout, luz: state.env,
     itens: [it('principal', Z.A), it('cor2', Z.B), it('faixas', Z.S)].filter(Boolean),
     bobina: state.bobina, metragem: { total: e.total, m2Material: +(e.total * state.bobina).toFixed(2), peca: e.piece, itens: e.items.map(i => ({ area: i.k, descricao: i.label, pelicula: i.m.id, lineares: i.lin })), avisos: e.warns },
     orcamento: q.priced ? { material: +q.mat.toFixed(2), maoDeObra: q.labor, desconto: q.disc, total: +q.total.toFixed(2) } : null,
@@ -2717,9 +3123,12 @@ function normalizeItem(it) {
   const lineId = LINES.some(l => l.id === (it.linha || it.line)) ? (it.linha || it.line) : 'integrado';
   const type = VALID_TYPES.includes(it.tipo || it.type) ? (it.tipo || it.type) : 'solid';
   let c2 = String(it.cor2 || it.color2 || '#555555').trim(); if (c2[0] !== '#') c2 = '#' + c2;
-  const m = { id, line: lineId, name: String(it.nome || it.name || id).slice(0, 40), type, color, color2: c2, finish: FIN[it.acabamento || it.finish] ? (it.acabamento || it.finish) : (P_FIN[it.acabamento] || 'gloss'), uso: it.uso || undefined };
+  const fam = it.familia || it.family || '', code = it.codigo || it.code || it.cod || '';
+  const m = { id, line: lineId, family: String(fam).trim() || undefined, code: String(code).trim() || undefined, name: String(it.nome || it.name || id).slice(0, 40), type, color, color2: c2, finish: FIN[it.acabamento || it.finish] ? (it.acabamento || it.finish) : (P_FIN[it.acabamento] || 'gloss'), uso: it.uso || undefined };
   const bob = parseFloat(String(it.bobina || '').replace(',', '.')); if ([1.22, 1.52].includes(bob)) m.bobina = bob;
   if (type === 'carbon') m.variant = '4d';
+  const link = it.link || it.url, foto = it.foto || it.imagem || it.image;
+  if (/^https?:\/\//.test(link || '')) m.url = String(link); if (/^https?:\/\//.test(foto || '')) m.foto = String(foto);
   return m;
 }
 function loadCatalog(items, persist = true) {
@@ -2750,8 +3159,8 @@ function importCatalogFile(file) {
   fr.readAsText(file);
 }
 function catalogCSV() {
-  const head = 'id;nome;linha;tipo;cor;cor2;acabamento;bobina;uso';
-  return [head, ...MATERIALS.filter(m => m.type !== 'chameleon').map(m => [m.id, m.name, m.line, m.type, m.color, m.color2 || '', m.finish, m.bobina || lineById(m.line).bobina, m.uso || lineById(m.line).uso].join(';'))].join('\n');
+  const head = 'id;codigo;nome;linha;familia;tipo;cor;cor2;acabamento;bobina;uso;link;foto';
+  return [head, ...MATERIALS.filter(m => m.type !== 'chameleon').map(m => [m.id, m.code || '', m.name, m.line, m.family || '', m.type, m.color, m.color2 || '', m.finish, m.bobina || lineById(m.line).bobina, m.uso || lineById(m.line).uso, m.url || '', m.foto || ''].join(';'))].join('\n');
 }
 window.addEventListener('message', e => {
   if (!ALLOWED_ORIGINS.includes('*') && !ALLOWED_ORIGINS.includes(e.origin)) return;
@@ -2797,7 +3206,7 @@ self.addEventListener('fetch', e => {
 function fillIntegration() {
   const url = shareURL();
   codeBlock($('#shareUrl'), url);
-  codeBlock($('#iframeCode'), `<iframe src="${url}&embed=1"\n        width="100%" height="780" loading="lazy"\n        style="border:0;border-radius:14px"\n        allow="clipboard-write; fullscreen"\n        title="Alltak Studio Preview"></iframe>`);
+  codeBlock($('#iframeCode'), `<iframe src="${url}&embed=1"\n        width="100%" height="780" loading="lazy"\n        style="border:0;border-radius:14px"\n        allow="clipboard-write; fullscreen; web-share"\n        title="Alltak Studio Preview"></iframe>`);
   codeBlock($('#payloadCode'), JSON.stringify({ type: 'alltak:state', payload: statePayload() }, null, 2));
   codeBlock($('#swCode'), SW_CODE);
   $('#idList').textContent = MATERIALS.slice(0, 3).map(m => m.id).join(' · ') + ' …';
@@ -2847,7 +3256,7 @@ const DB = {
   del(id) { return this.run('readwrite', s => s.delete(id)); }
 };
 const toBlob = (c, type = 'image/png', q) => new Promise(r => c.toBlob(r, type, q));
-function snapshot() { return JSON.parse(JSON.stringify({ scene: state.scene, mode: state.mode, mats: state.mats, fin: state.fin, bobina: state.bobina, stripes: state.stripes, vsize: state.vsize, dims: state.dims, fridgeSides: state.fridgeSides, light: state.light, curve: state.curve, texScale: state.texScale, quote: state.quote, split: state.split, feather: state.feather })); }
+function snapshot() { return JSON.parse(JSON.stringify({ scene: state.scene, mode: state.mode, mats: state.mats, fin: state.fin, bobina: state.bobina, stripes: state.stripes, vsize: state.vsize, dims: state.dims, fridgeSides: state.fridgeSides, light: state.light, curve: state.curve, env: state.env, blackout: state.blackout, texScale: state.texScale, quote: state.quote, split: state.split, feather: state.feather })); }
 async function saveProject() {
   if (!cur || !cur.base) { toast('Gere a simulação antes de salvar.'); return; }
   const nome = ($('#projName').value || state.quote.cliente || sceneName()).trim();
@@ -2892,13 +3301,13 @@ function drawQRLabel() {
   if (logoImg.complete) { const lw = 230, lh = lw * logoImg.naturalHeight / logoImg.naturalWidth; x.drawImage(logoImg, (W - lw) / 2, (110 - lh) / 2, lw, lh); }
   const tc = mk(150, 150); paintThumb(tc, m);
   x.save(); rr(x, 40, 140, 150, 150, 18); x.clip(); x.drawImage(tc, 40, 140); x.fillStyle = 'rgba(255,255,255,0.25)'; poly(x, [40, 140, 190, 140, 40, 230]); x.fill(); x.restore();
-  x.fillStyle = '#2563eb'; x.font = `800 18px ${FONT}`; x.fillText(L.name.toUpperCase(), 210, 172);
-  x.fillStyle = '#0b1220'; x.font = `800 34px ${FONT}`;
+  x.fillStyle = '#2563eb'; x.font = `800 22px ${FONT_T}`; x.fillText(L.name.toUpperCase(), 210, 172);
+  x.fillStyle = '#0b1220'; x.font = `800 42px ${FONT_T}`;
   const words = m.name.split(' '); let line = '', y = 214; for (const w of words) { const t = line ? line + ' ' + w : w; if (x.measureText(t).width > 360 && line) { x.fillText(line, 210, y); line = w; y += 38; } else line = t; } x.fillText(line, 210, y);
-  x.fillStyle = '#4b5563'; x.font = `600 16px ${FONT}`; x.fillText(`${FIN_LABEL[m.finish]} · ${TYPE_LABEL[m.type] || ''} · ${fmt(m.bobina || L.bobina, 2)} m`, 210, y + 30);
+  x.fillStyle = '#4b5563'; x.font = `600 16px ${FONT}`; x.fillText(`${m.code ? 'Cód. ' + m.code + ' · ' : ''}${FIN_LABEL[m.finish]} · ${fmt(m.bobina || L.bobina, 2)} m`, 210, y + 30);
   let qs = 0; try { const q = QR.encode(url, 'M'); const px = Math.floor(400 / (q.size + 8)); qs = QR.draw(x, url, (W - (q.size + 8) * px) / 2, 330, px, 'M'); }
   catch (err) { x.fillStyle = '#b91c1c'; x.fillText('Link longo demais para QR', 40, 400); }
-  x.fillStyle = '#0b1220'; x.font = `800 22px ${FONT}`; x.textAlign = 'center'; x.fillText('Aponte a câmera e veja aplicado', W / 2, 330 + qs + 36);
+  x.fillStyle = '#0b1220'; x.font = `800 30px ${FONT_T}`; x.textAlign = 'center'; x.fillText('Aponte a câmera e veja aplicado', W / 2, 330 + qs + 36);
   x.fillStyle = '#6b7280'; x.font = `500 15px ${FONT}`; x.fillText('Simulador Alltak Studio Preview' + (cfg.nome ? ' · ' + cfg.nome : ''), W / 2, 330 + qs + 62); x.textAlign = 'left';
   x.fillStyle = '#2563eb'; x.fillRect(0, H - 10, W, 10);
   codeBlock($('#qrUrl'), url);
@@ -2967,6 +3376,13 @@ function bind() {
   $('#btnPng').onclick = downloadPNG;
   $('#btnWa').onclick = async () => { const ok = await copyText(summaryText()); toast(ok ? 'Resumo técnico copiado. Cole no WhatsApp do cliente, distribuidor ou representante.' : 'Não foi possível copiar. Use “abrir direto no WhatsApp”.'); };
   $('#btnPdf').onclick = makeProposal;
+  $('#catSearch').oninput = e => { cat.q = e.target.value; buildCatalog(); updateUI(); };
+  $('#btnLead').onclick = openLead;
+  $('#lNext').onclick = leadStep2; $('#lBack').onclick = () => { $('#leadStep1').hidden = false; $('#leadStep2').hidden = true; };
+  $('#lShare').onclick = shareLeadImage;
+  $('#envSeg').onclick = e => { const b = e.target.closest('button'); if (!b) return; state.env = b.dataset.v; updateUI(); if (state.compare) render(); else { drawView(); emitState(); } };
+  $('#boBtn').onclick = () => { state.blackout = !state.blackout; render(); };
+  $('#btnMyCar').onclick = () => { if (photo.surf && state.scene !== 'photo') goScene('photo'); else $('#fileIn').click(); };
   $('#btnSave').onclick = () => { $('#projName').value = state.quote.cliente || $('#projName').value; openModal('#mProj'); renderProjects(); };
   $('#projSaveNow').onclick = saveProject;
   $('#btnProjects').onclick = () => { openModal('#mProj'); renderProjects(); };
@@ -3033,10 +3449,18 @@ function peek() {
 $('#hdrLogo').src = LOGO; $('#pLogo').src = LOGO;
 const savedCat = store.get('alltakStudio.catalog', []); if (savedCat.length) loadCatalog(savedCat, false);
 const params = readParams();
-buildScenes(); buildCatalog(); bind(); refreshHeader(); syncOutputs();
-if (window.innerWidth <= 760) $('#adj').open = false;
-logoImg.decode ? logoImg.decode().then(setupPWA, setupPWA) : (logoImg.onload = setupPWA);
+setCatContext(); buildScenes(); buildCatalog(); bind(); refreshHeader(); syncOutputs();
+if (window.innerWidth <= 760 || PUBLIC) $('#adj').open = false;
+if (PUBLIC) {
+  $('#hdrSub').textContent = 'Simule o envelopamento no seu carro ou na sua casa';
+  state.tol = 32; $('#tolSize').value = 32; syncOutputs();
+  $('#empty').querySelector('b').textContent = 'Envie uma foto do seu carro ou ambiente';
+  $('#empty').querySelector('p').textContent = 'Carro: foto de lado, inteiro e com boa luz. Casa: foto de frente para a parede, porta ou móvel. Depois é só tocar na superfície para escolher onde vai o adesivo.';
+  if (!SCENES[state.scene] || SCENES[state.scene].group === 'com') state.scene = 'car';
+}
+logoImg.decode ? logoImg.decode().then(() => { setupPWA(); MATERIALS.forEach(m => delete m._roll); buildCatalog(); updateUI(); }, setupPWA) : (logoImg.onload = setupPWA);
 render().then(() => { if (params.apresentar === '1') setPresent(true); setTimeout(peek, 250); });
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (state.compare) render(); });
 </script>
 </body>
 </html>
