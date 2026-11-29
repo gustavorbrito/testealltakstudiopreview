@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0e1013">
+<meta name="theme-color" content="#000000">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -11,8 +11,8 @@
 <title>Alltak Studio Preview</title>
 <style>
 :root{
-  --bg:#0e1013;--bg2:#161a20;--bg3:#1c2129;--bg4:#222833;
-  --line:#262d38;--line2:#333c4a;
+  --bg:#000000;--bg2:#0b0c0e;--bg3:#131418;--bg4:#1a1c21;
+  --line:#1f2228;--line2:#2c3038;
   --txt:#e7eaf0;--mute:#8a93a3;--mute2:#6b7383;
   --blue:#2563eb;--blue2:#1d4ed8;--sky:#38bdf8;--amber:#f59e0b;--pink:#f472b6;
   --ok:#22c55e;--wa:#25d366;--r:14px;
@@ -25,7 +25,7 @@ button{cursor:pointer}
 svg.i{width:16px;height:16px;flex:none}
 
 /* ---------- topo ---------- */
-.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 20px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#13161c,#0e1013)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 20px;border-bottom:1px solid var(--line);background:#000}
 .brand{display:flex;align-items:center;gap:14px;min-width:0}
 .brand img{height:34px;width:auto;display:block}
 .brand .bt{border-left:1px solid var(--line2);padding-left:14px;min-width:0}
@@ -108,7 +108,7 @@ svg.i{width:16px;height:16px;flex:none}
 .ib{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line2);background:var(--bg3);padding:7px 11px;border-radius:10px;font-size:12.5px;font-weight:600;white-space:nowrap}
 .ib:hover{border-color:#46505f}
 .ib.on{background:#14321f;border-color:#22c55e;color:#86efac}
-.stage{background:radial-gradient(ellipse at 50% 0%,#141a24,#08090b 70%);border:1px solid var(--line);border-radius:var(--r);padding:10px;display:flex;justify-content:center;align-items:center;min-height:280px;position:relative}
+.stage{background:#000;border:1px solid var(--line);border-radius:var(--r);padding:10px;display:flex;justify-content:center;align-items:center;min-height:280px;position:relative}
 .stage-inner{position:relative;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:ew-resize;border-radius:10px;overflow:hidden;box-shadow:0 20px 50px -20px rgba(0,0,0,.8);background:#08090b}
 .stage-inner.editing{touch-action:none;cursor:crosshair}
 .stage-inner.editing.pan{cursor:grab}
@@ -278,9 +278,9 @@ body.present .toast{bottom:96px}
 body.present .top,body.present .left,body.present .right,body.present .stage-bar,body.present .bar,body.present details.adj,body.present .sel-strip{display:none!important}
 body.present .app{grid-template-columns:1fr;max-width:none;padding:10px}
 body.present .center{position:static}
-body.present .stage{border:0;background:#050607;min-height:calc(100vh - 90px)}
-body.present{background:#050607}
-body.present .pbar{display:flex;position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:40;gap:8px;align-items:center;background:rgba(14,16,19,.9);border:1px solid var(--line2);border-radius:16px;padding:8px;backdrop-filter:blur(8px);box-shadow:0 10px 40px rgba(0,0,0,.6);max-width:calc(100% - 20px);flex-wrap:wrap;justify-content:center}
+body.present .stage{border:0;background:#000;min-height:calc(100vh - 90px)}
+body.present{background:#000}
+body.present .pbar{display:flex;position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:40;gap:8px;align-items:center;background:rgba(0,0,0,.88);border:1px solid var(--line2);border-radius:16px;padding:8px;backdrop-filter:blur(8px);box-shadow:0 10px 40px rgba(0,0,0,.6);max-width:calc(100% - 20px);flex-wrap:wrap;justify-content:center}
 .pbar .pn{min-width:180px;text-align:center;font-size:13px;line-height:1.2}
 .pbar .pn small{display:block;color:var(--sky);font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
 .pbar img{height:22px;margin:0 6px}
@@ -3013,7 +3013,7 @@ function setupPWA() {
     const ic = mk(512, 512), x = ic.getContext('2d'); x.fillStyle = '#0e1013'; x.fillRect(0, 0, 512, 512);
     const lw = 420, lh = lw * (logoImg.naturalHeight / logoImg.naturalWidth || .25); x.drawImage(logoImg, 46, 256 - lh / 2, lw, lh);
     const icon = ic.toDataURL('image/png');
-    const man = { name: 'Alltak Studio Preview', short_name: 'Alltak Studio', start_url: /^https?:/.test(location.protocol) ? location.pathname : '.', display: 'standalone', background_color: '#0e1013', theme_color: '#0e1013', icons: [{ src: icon, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }] };
+    const man = { name: 'Alltak Studio Preview', short_name: 'Alltak Studio', start_url: /^https?:/.test(location.protocol) ? location.pathname : '.', display: 'standalone', background_color: '#000000', theme_color: '#000000', icons: [{ src: icon, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }] };
     const l = document.createElement('link'); l.rel = 'manifest'; l.href = URL.createObjectURL(new Blob([JSON.stringify(man)], { type: 'application/manifest+json' })); document.head.appendChild(l);
     const a = document.createElement('link'); a.rel = 'apple-touch-icon'; a.href = icon; document.head.appendChild(a);
     const f = document.createElement('link'); f.rel = 'icon'; f.href = icon; document.head.appendChild(f);
