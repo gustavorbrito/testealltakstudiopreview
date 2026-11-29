@@ -11,7 +11,9 @@
 <title>Alltak Studio Preview</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800;900&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders:wght@600;700;800;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap">
 <style>
 :root{
   --bg:#000000;--bg2:#0b0c0e;--bg3:#131418;--bg4:#1a1c21;
@@ -19,7 +21,7 @@
   --txt:#e7eaf0;--mute:#8a93a3;--mute2:#6b7383;
   --blue:#2563eb;--blue2:#1d4ed8;--sky:#38bdf8;--amber:#f59e0b;--pink:#f472b6;
   --ok:#22c55e;--wa:#25d366;--r:14px;
-  --ft:"Big Shoulders Display","Arial Narrow",sans-serif;
+  --ft:"Big Shoulders Display","Big Shoulders","Arial Narrow",sans-serif;
   --fb:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
 }
 *{box-sizing:border-box}
@@ -418,6 +420,22 @@ details.adj summary,details.faq summary{font-size:14px;font-weight:800;letter-sp
 #printArea h1{font-size:28pt;font-weight:800;letter-spacing:.01em}
 #printArea h2{font-size:14pt;font-weight:800}
 
+/* ---------- títulos em caixa alta, como no site ---------- */
+.brand .bt b,.stage-title b,.step,.sgroup,.line-h b,.spec-head h2,.card h4,.mhead h3,.mbody h5,.lbl,.pkg,.bar .bl,
+details.adj summary,details.faq summary,.empty b,.pn b,.scene-card span,.spec-head small,.btn,.hb,.ib,.tb,.seg button,.tchip,.ct,.cf,.apply .tg,
+#printArea h1,#printArea h2{text-transform:uppercase}
+.pkg small,.tchip small,.scene-card span small,.btn small{text-transform:none}
+.spec-head h2{font-size:27px;line-height:1;letter-spacing:.01em}
+.stage-title b{font-size:26px;line-height:1.05;letter-spacing:.01em}
+.brand .bt b{font-size:21px}
+.mhead h3{font-size:23px}
+p,.disc,.privacy,details.faq p,.est-sub{font-weight:400}
+.cat-count,.line p,.stage-title small,.brand .bt span{color:#a7adb8}
+/* cor atual do carro */
+.pt{width:30px;height:30px;border-radius:50%;border:2px solid #2c3038;padding:0;flex:none}
+.pt.on{outline:2px solid #0080ff;outline-offset:2px}
+#paintName{font-size:13px;color:#c3c9d4}
+
 /* ---------- embed ---------- */
 body.embed .top{display:none}
 body.embed .app{padding-top:12px}
@@ -551,6 +569,13 @@ body.embed .app{padding-top:12px}
       <span class="grow"></span>
       <button class="tb" id="changePhoto">Trocar foto</button>
       <button class="tb on" id="toggleEdit">✓ Ver resultado</button>
+    </div>
+
+    <!-- cor atual do carro -->
+    <div class="bar" id="paintBar" hidden>
+      <span class="bl">Cor atual do seu carro</span>
+      <div id="paints" style="display:flex;gap:7px;flex-wrap:wrap;align-items:center"></div>
+      <span id="paintName"></span>
     </div>
 
     <!-- pacotes prontos (modo cliente) -->
@@ -705,11 +730,12 @@ body.embed .app{padding-top:12px}
         <h5>Parâmetros de URL</h5>
         <table class="t">
           <tr><th>Parâmetro</th><th>Valores</th><th>Uso</th></tr>
-          <tr><td><code>cena</code></td><td>carro · suv · moto · parede · porta · bancada · geladeira · fachada · recepcao</td><td>Cenário inicial</td></tr>
+          <tr><td><code>cena</code></td><td>hatch · sedan · suv · picape · moto · parede · porta · bancada · geladeira · fachada · recepcao</td><td>Cenário inicial</td></tr>
           <tr><td><code>modo</code></td><td>completo · parcial · duas</td><td>Aplicação total, parcial (veículos) ou em duas cores</td></tr>
           <tr><td><code>cor</code> / <code>cor2</code></td><td id="idList">código ou id da película</td><td>Película principal e da área 2</td></tr>
           <tr><td><code>faixa</code> / <code>corfaixa</code></td><td>racing · lateral · inferior / id</td><td>Faixas decorativas em veículos</td></tr>
           <tr><td><code>acabamento</code></td><td>brilho · acetinado · fosco</td><td>Força o acabamento da cor principal</td></tr>
+          <tr><td><code>pintura</code></td><td>prata · branco · preto · cinza · vermelho · azul · bege</td><td>Cor atual do carro do cliente (o “antes”)</td></tr>
           <tr><td><code>bobina</code></td><td>1.22 · 1.52</td><td>Largura usada no cálculo de metragem</td></tr>
           <tr><td><code>embed</code></td><td>1</td><td>Esconde o cabeçalho para uso dentro de iframe</td></tr>
           <tr><td><code>apresentar</code></td><td>1</td><td>Abre direto no modo apresentação (TV / balcão)</td></tr>
@@ -1289,6 +1315,174 @@ const CAR = {
   }
 };
 
+
+/* ---------- HATCH (carro padrão) ---------- */
+function hatchBody(c) {
+  c.beginPath(); c.moveTo(196, 566);
+  c.bezierCurveTo(178, 550, 172, 515, 178, 492); c.bezierCurveTo(184, 470, 205, 458, 235, 452);
+  c.bezierCurveTo(310, 440, 390, 428, 450, 418); c.bezierCurveTo(500, 370, 545, 330, 598, 308);
+  c.bezierCurveTo(660, 290, 780, 288, 840, 296); c.bezierCurveTo(890, 302, 930, 322, 955, 350);
+  c.bezierCurveTo(975, 380, 990, 420, 996, 450); c.bezierCurveTo(1002, 490, 1004, 530, 998, 562);
+  c.lineTo(948, 566); c.arc(860, 566, 88, 0, Math.PI, true);
+  c.lineTo(408, 566); c.arc(320, 566, 88, 0, Math.PI, true);
+  c.lineTo(196, 566); c.closePath();
+}
+function hatchGlass(c) { c.beginPath(); c.moveTo(490, 412); c.bezierCurveTo(522, 375, 562, 340, 607, 322); c.bezierCurveTo(667, 306, 770, 304, 830, 310); c.bezierCurveTo(872, 318, 902, 340, 920, 366); c.lineTo(904, 400); c.closePath(); }
+function hatchMirror(c) { c.beginPath(); c.moveTo(470, 404); c.bezierCurveTo(466, 386, 488, 376, 514, 378); c.bezierCurveTo(530, 380, 532, 396, 522, 404); c.bezierCurveTo(508, 409, 486, 409, 470, 404); c.closePath(); }
+const HATCH = {
+  name: 'Hatch', full: 'Veículo · Hatch compacto', group: 'veic', exterior: true, vehicle: true,
+  sizes: ['compacto'], stripeTypes: ['racing', 'lateral', 'inferior'],
+  mainLabel: 'Carroceria', accentLabel: 'Teto e retrovisores', pkgPartial: 'Teto preto',
+  bg(c) { studioBg(c, 644, 470); },
+  surface(c) {
+    hatchBody(c); c.fillStyle = bodyPaint(c, 290, 646); c.fill();
+    c.save(); hatchBody(c); c.clip();
+    c.fillStyle = lg(c, 172, 0, 1004, 0, [[0, 'rgba(0,0,0,0.5)'], [.07, 'rgba(0,0,0,0)'], [.92, 'rgba(0,0,0,0)'], [1, 'rgba(0,0,0,0.55)']]); c.fillRect(0, 0, 1200, 750);
+    ell(c, 330, 440, 170, 20, 'rgba(255,255,255,0.6)'); ell(c, 720, 293, 150, 8, 'rgba(255,255,255,0.85)'); ell(c, 945, 352, 40, 12, 'rgba(255,255,255,0.45)');
+    c.lineCap = 'round';
+    c.strokeStyle = 'rgba(40,48,60,0.3)'; c.lineWidth = 7; c.beginPath(); c.moveTo(232, 478); c.quadraticCurveTo(620, 452, 998, 446); c.stroke();
+    c.strokeStyle = 'rgba(255,255,255,0.9)'; c.lineWidth = 2.2; c.beginPath(); c.moveTo(230, 471); c.quadraticCurveTo(620, 446, 998, 440); c.stroke();
+    c.fillStyle = 'rgba(255,255,255,0.22)'; poly(c, [610, 412, 650, 410, 598, 546, 558, 546]); c.fill();
+    c.fillStyle = 'rgba(255,255,255,0.14)'; poly(c, [700, 408, 716, 408, 672, 546, 656, 546]); c.fill();
+    c.fillStyle = lg(c, 0, 500, 0, 570, [[0, 'rgba(0,0,0,0)'], [1, 'rgba(0,0,0,0.35)']]); c.fillRect(0, 500, 1200, 70);
+    for (const cx of [320, 860]) { c.strokeStyle = 'rgba(0,0,0,0.3)'; c.lineWidth = 24; c.beginPath(); c.arc(cx, 566, 100, Math.PI, TAU); c.stroke(); c.strokeStyle = 'rgba(255,255,255,0.35)'; c.lineWidth = 2; c.beginPath(); c.arc(cx, 566, 90, Math.PI * 1.05, Math.PI * 1.95); c.stroke(); }
+    c.restore();
+    hatchGlass(c); c.fillStyle = lg(c, 0, 304, 0, 412, [[0, '#2b3949'], [.5, '#0e151e'], [1, '#05080c']]); c.fill();
+    c.save(); hatchGlass(c); c.clip();
+    c.fillStyle = 'rgba(170,200,240,0.16)'; poly(c, [620, 300, 680, 300, 610, 420, 550, 420]); c.fill();
+    c.fillStyle = 'rgba(170,200,240,0.08)'; poly(c, [720, 300, 742, 300, 680, 420, 658, 420]); c.fill();
+    c.fillStyle = 'rgba(56,189,248,0.10)'; c.fillRect(0, 380, 1200, 6);
+    c.restore();
+    c.fillStyle = '#07090c'; poly(c, [688, 308, 706, 307, 708, 404, 690, 405]); c.fill(); poly(c, [836, 311, 850, 313, 856, 401, 842, 402]); c.fill();
+    c.strokeStyle = 'rgba(205,214,226,0.6)'; c.lineWidth = 2.5; hatchGlass(c); c.stroke();
+    hatchMirror(c); c.fillStyle = lg(c, 0, 376, 0, 409, [[0, '#f5f7f9'], [.5, '#d2d8df'], [1, '#7c848f']]); c.fill();
+    c.save(); hatchMirror(c); c.clip(); ell(c, 498, 384, 24, 5, 'rgba(255,255,255,0.9)'); c.restore();
+  },
+  maskAll(c) { c.fillStyle = '#fff'; hatchBody(c); c.fill(); c.globalCompositeOperation = 'destination-out'; hatchGlass(c); c.fill(); c.globalCompositeOperation = 'source-over'; hatchMirror(c); c.fill(); },
+  maskAcc(c) {
+    c.fillStyle = '#fff'; c.save(); poly(c, [440, 424, 490, 413, 904, 401, 1010, 380, 1010, 0, 440, 0]); c.clip();
+    hatchBody(c); c.fill(); c.globalCompositeOperation = 'destination-out'; hatchGlass(c); c.fill(); c.globalCompositeOperation = 'source-over';
+    c.restore(); hatchMirror(c); c.fill();
+  },
+  stripes(c, t) {
+    c.strokeStyle = '#fff'; c.lineCap = 'butt'; c.lineJoin = 'round';
+    if (t === 'racing') { c.lineWidth = 36; c.beginPath(); c.moveTo(150, 480); c.bezierCurveTo(170, 470, 205, 458, 235, 452); c.bezierCurveTo(310, 440, 390, 428, 450, 418); c.bezierCurveTo(500, 370, 545, 330, 598, 308); c.bezierCurveTo(660, 290, 780, 288, 840, 296); c.bezierCurveTo(890, 302, 930, 322, 955, 350); c.lineTo(992, 404); c.stroke(); }
+    else if (t === 'lateral') { c.lineWidth = 12; c.beginPath(); c.moveTo(195, 490); c.quadraticCurveTo(620, 464, 1005, 458); c.stroke(); c.lineWidth = 5; c.beginPath(); c.moveTo(195, 508); c.quadraticCurveTo(620, 482, 1005, 476); c.stroke(); }
+    else if (t === 'inferior') { c.lineWidth = 20; c.beginPath(); c.moveTo(180, 534); c.quadraticCurveTo(620, 526, 1005, 528); c.stroke(); }
+  },
+  blackout(c) {
+    c.strokeStyle = '#0a0b0d'; c.lineWidth = 5; hatchGlass(c); c.stroke();
+    hatchMirror(c); c.fillStyle = lg(c, 0, 376, 0, 409, [[0, '#3a3e45'], [.45, '#121316'], [1, '#050607']]); c.fill();
+    c.save(); hatchMirror(c); c.clip(); ell(c, 498, 384, 22, 4, 'rgba(255,255,255,0.55)'); c.restore();
+    for (const [x, y] of [[600, 446], [800, 440]]) { c.fillStyle = '#0c0d10'; rr(c, x, y, 44, 9, 4); c.fill(); c.fillStyle = 'rgba(255,255,255,0.25)'; c.fillRect(x + 4, y + .5, 36, 1); }
+  },
+  details(c) {
+    for (const cx of [320, 860]) {
+      c.save(); c.beginPath(); c.rect(0, 0, 1200, 594); c.clip(); c.fillStyle = '#050607'; c.beginPath(); c.arc(cx, 566, 86, 0, TAU); c.fill(); c.restore();
+      wheel(c, cx, 566, 1.05);
+    }
+    c.fillStyle = '#121418'; poly(c, [408, 550, 772, 550, 772, 567, 408, 567]); c.fill(); c.fillStyle = 'rgba(255,255,255,0.12)'; c.fillRect(408, 550, 364, 1.5);
+    c.fillStyle = '#0b0c0e'; poly(c, [180, 520, 262, 512, 258, 546, 190, 552]); c.fill();
+    c.strokeStyle = 'rgba(255,255,255,0.07)'; c.lineWidth = 1; for (let y = 518; y < 550; y += 6) { c.beginPath(); c.moveTo(186, y + 4); c.lineTo(256, y - 3); c.stroke(); }
+    c.fillStyle = '#0d0e10'; poly(c, [928, 548, 1000, 548, 998, 567, 926, 567]); c.fill();
+    c.beginPath(); c.moveTo(188, 474); c.bezierCurveTo(220, 462, 265, 455, 305, 452); c.lineTo(300, 464); c.bezierCurveTo(262, 467, 222, 474, 194, 484); c.closePath();
+    c.fillStyle = lg(c, 0, 452, 0, 484, [[0, '#2b3440'], [1, '#0b0e13']]); c.fill();
+    c.save(); c.shadowColor = '#38bdf8'; c.shadowBlur = 10; c.strokeStyle = '#e0f1ff'; c.lineWidth = 2.5; c.beginPath(); c.moveTo(196, 476); c.bezierCurveTo(230, 466, 268, 460, 300, 458); c.stroke(); c.restore();
+    poly(c, [946, 356, 975, 384, 990, 420, 980, 425, 958, 390, 942, 364]); c.fillStyle = lg(c, 940, 0, 992, 0, [[0, '#ff3b3b'], [1, '#6b0b0b']]); c.fill();
+    c.save(); c.shadowColor = '#ff2d2d'; c.shadowBlur = 8; c.strokeStyle = '#ffb0b0'; c.lineWidth = 2; c.beginPath(); c.moveTo(950, 364); c.lineTo(982, 414); c.stroke(); c.restore();
+    for (const g of [[490, 414, 487, 460, 485, 510, 488, 552], [700, 406, 702, 460, 703, 510, 704, 552], [904, 402, 896, 440, 860, 470, 812, 506]]) doorGap(c, g);
+    handleBar(c, 600, 446); handleBar(c, 800, 440);
+    c.fillStyle = '#0c0e11'; rr(c, 492, 404, 18, 9, 3); c.fill();
+    c.fillStyle = '#0d0e10'; poly(c, [902, 300, 948, 338, 952, 346, 900, 306]); c.fill();
+  }
+};
+
+/* ---------- PICAPE COMPACTA ---------- */
+function pickBody(c) {
+  c.beginPath(); c.moveTo(176, 566);
+  c.bezierCurveTo(160, 548, 156, 505, 164, 482); c.bezierCurveTo(170, 460, 190, 450, 220, 446);
+  c.bezierCurveTo(300, 436, 380, 426, 446, 418); c.bezierCurveTo(490, 372, 530, 326, 575, 304);
+  c.bezierCurveTo(600, 296, 640, 292, 700, 292); c.lineTo(760, 294);
+  c.bezierCurveTo(778, 298, 786, 310, 788, 330); c.lineTo(790, 436); c.lineTo(1040, 436);
+  c.bezierCurveTo(1047, 438, 1050, 446, 1050, 456); c.lineTo(1050, 556); c.bezierCurveTo(1050, 564, 1044, 568, 1036, 568);
+  c.lineTo(988, 568); c.arc(900, 568, 88, 0, Math.PI, true);
+  c.lineTo(388, 568); c.arc(300, 568, 88, 0, Math.PI, true);
+  c.lineTo(176, 566); c.closePath();
+}
+function pickGlass(c) { c.beginPath(); c.moveTo(468, 412); c.bezierCurveTo(503, 372, 538, 334, 583, 316); c.bezierCurveTo(618, 306, 680, 306, 742, 308); c.bezierCurveTo(762, 310, 770, 318, 772, 334); c.lineTo(774, 404); c.closePath(); }
+function pickMirror(c) { c.beginPath(); c.moveTo(448, 408); c.bezierCurveTo(444, 390, 466, 380, 492, 382); c.bezierCurveTo(508, 384, 510, 400, 500, 408); c.bezierCurveTo(486, 413, 464, 413, 448, 408); c.closePath(); }
+const PICKUP = {
+  name: 'Picape', full: 'Veículo · Picape compacta', group: 'veic', exterior: true, vehicle: true,
+  sizes: ['picape_c', 'picape'], stripeTypes: ['racing', 'lateral', 'inferior'],
+  mainLabel: 'Carroceria', accentLabel: 'Teto da cabine e retrovisores', pkgPartial: 'Teto preto',
+  bg(c) { studioBg(c, 646, 520); },
+  surface(c) {
+    pickBody(c); c.fillStyle = bodyPaint(c, 292, 650); c.fill();
+    c.save(); pickBody(c); c.clip();
+    c.fillStyle = lg(c, 156, 0, 1050, 0, [[0, 'rgba(0,0,0,0.5)'], [.07, 'rgba(0,0,0,0)'], [.94, 'rgba(0,0,0,0)'], [1, 'rgba(0,0,0,0.55)']]); c.fillRect(0, 0, 1200, 750);
+    ell(c, 310, 428, 170, 20, 'rgba(255,255,255,0.6)'); ell(c, 660, 294, 90, 6, 'rgba(255,255,255,0.8)'); ell(c, 915, 440, 120, 6, 'rgba(255,255,255,0.6)');
+    c.lineCap = 'round';
+    c.strokeStyle = 'rgba(40,48,60,0.3)'; c.lineWidth = 7; c.beginPath(); c.moveTo(212, 470); c.quadraticCurveTo(620, 458, 1048, 460); c.stroke();
+    c.strokeStyle = 'rgba(255,255,255,0.9)'; c.lineWidth = 2.2; c.beginPath(); c.moveTo(210, 463); c.quadraticCurveTo(620, 452, 1048, 454); c.stroke();
+    c.fillStyle = 'rgba(255,255,255,0.2)'; poly(c, [560, 410, 600, 410, 552, 546, 512, 546]); c.fill();
+    c.fillStyle = 'rgba(255,255,255,0.14)'; poly(c, [880, 444, 896, 444, 864, 546, 848, 546]); c.fill();
+    c.fillStyle = lg(c, 0, 500, 0, 572, [[0, 'rgba(0,0,0,0)'], [1, 'rgba(0,0,0,0.35)']]); c.fillRect(0, 500, 1200, 72);
+    for (const cx of [300, 900]) { c.strokeStyle = 'rgba(0,0,0,0.3)'; c.lineWidth = 24; c.beginPath(); c.arc(cx, 568, 102, Math.PI, TAU); c.stroke(); }
+    c.restore();
+    pickGlass(c); c.fillStyle = lg(c, 0, 306, 0, 412, [[0, '#2b3949'], [.5, '#0e151e'], [1, '#05080c']]); c.fill();
+    c.save(); pickGlass(c); c.clip();
+    c.fillStyle = 'rgba(170,200,240,0.15)'; poly(c, [600, 300, 660, 300, 590, 420, 530, 420]); c.fill();
+    c.fillStyle = 'rgba(56,189,248,0.10)'; c.fillRect(0, 378, 1200, 6);
+    c.restore();
+    c.fillStyle = '#07090c'; poly(c, [636, 309, 652, 309, 654, 404, 638, 405]); c.fill();
+    c.strokeStyle = 'rgba(205,214,226,0.6)'; c.lineWidth = 2.5; pickGlass(c); c.stroke();
+    pickMirror(c); c.fillStyle = lg(c, 0, 380, 0, 413, [[0, '#f5f7f9'], [.5, '#d2d8df'], [1, '#7c848f']]); c.fill();
+    c.save(); pickMirror(c); c.clip(); ell(c, 476, 388, 24, 5, 'rgba(255,255,255,0.9)'); c.restore();
+  },
+  maskAll(c) { c.fillStyle = '#fff'; pickBody(c); c.fill(); c.globalCompositeOperation = 'destination-out'; pickGlass(c); c.fill(); c.globalCompositeOperation = 'source-over'; pickMirror(c); c.fill(); },
+  maskAcc(c) {
+    c.fillStyle = '#fff'; c.save(); poly(c, [420, 428, 468, 413, 774, 405, 800, 404, 800, 0, 420, 0]); c.clip();
+    pickBody(c); c.fill(); c.globalCompositeOperation = 'destination-out'; pickGlass(c); c.fill(); c.globalCompositeOperation = 'source-over';
+    c.restore(); pickMirror(c); c.fill();
+  },
+  stripes(c, t) {
+    c.strokeStyle = '#fff'; c.lineCap = 'butt'; c.lineJoin = 'round';
+    if (t === 'racing') {
+      c.lineWidth = 36; c.beginPath(); c.moveTo(150, 466); c.bezierCurveTo(170, 452, 190, 450, 220, 446); c.bezierCurveTo(300, 436, 380, 426, 446, 418); c.bezierCurveTo(490, 372, 530, 326, 575, 304); c.bezierCurveTo(600, 296, 640, 292, 700, 292); c.lineTo(760, 294); c.bezierCurveTo(778, 298, 786, 310, 788, 330); c.stroke();
+      c.beginPath(); c.moveTo(790, 436); c.lineTo(1060, 436); c.stroke();
+    } else if (t === 'lateral') { c.lineWidth = 12; c.beginPath(); c.moveTo(180, 488); c.quadraticCurveTo(620, 476, 1052, 478); c.stroke(); c.lineWidth = 5; c.beginPath(); c.moveTo(180, 506); c.quadraticCurveTo(620, 494, 1052, 496); c.stroke(); }
+    else if (t === 'inferior') { c.lineWidth = 20; c.beginPath(); c.moveTo(168, 532); c.quadraticCurveTo(620, 526, 1052, 528); c.stroke(); }
+  },
+  blackout(c) {
+    c.strokeStyle = '#0a0b0d'; c.lineWidth = 5; pickGlass(c); c.stroke();
+    pickMirror(c); c.fillStyle = lg(c, 0, 380, 0, 413, [[0, '#3a3e45'], [.45, '#121316'], [1, '#050607']]); c.fill();
+    c.save(); pickMirror(c); c.clip(); ell(c, 476, 388, 22, 4, 'rgba(255,255,255,0.55)'); c.restore();
+    c.fillStyle = '#0c0d10'; rr(c, 560, 446, 44, 9, 4); c.fill(); c.fillStyle = 'rgba(255,255,255,0.25)'; c.fillRect(564, 446.5, 36, 1);
+  },
+  details(c) {
+    for (const cx of [300, 900]) {
+      c.save(); c.beginPath(); c.rect(0, 0, 1200, 596); c.clip(); c.fillStyle = '#050607'; c.beginPath(); c.arc(cx, 568, 86, 0, TAU); c.fill(); c.restore();
+      wheel(c, cx, 568, 1.06);
+      c.save(); c.beginPath(); c.rect(0, 0, 1200, 574); c.clip(); c.strokeStyle = '#141618'; c.lineWidth = 12; c.beginPath(); c.arc(cx, 568, 96, Math.PI, TAU); c.stroke(); c.restore();
+    }
+    c.fillStyle = '#121418'; poly(c, [388, 552, 812, 552, 812, 569, 388, 569]); c.fill();
+    c.fillStyle = '#0c0d0f'; poly(c, [792, 436, 1040, 436, 1042, 446, 792, 446]); c.fill();
+    c.fillStyle = 'rgba(255,255,255,0.14)'; c.fillRect(792, 446, 250, 1.2);
+    doorGap(c, [790, 448, 790, 490, 791, 520, 792, 556]);
+    c.strokeStyle = 'rgba(10,12,16,0.55)'; c.lineWidth = 2; c.beginPath(); c.moveTo(1040, 446); c.lineTo(1040, 560); c.stroke();
+    poly(c, [1040, 454, 1050, 454, 1050, 520, 1040, 520]); c.fillStyle = lg(c, 0, 454, 0, 520, [[0, '#ff3b3b'], [1, '#6b0b0b']]); c.fill();
+    c.fillStyle = '#0d0e10'; poly(c, [1026, 548, 1050, 548, 1050, 568, 1026, 568]); c.fill();
+    c.fillStyle = '#0b0c0e'; poly(c, [164, 486, 236, 478, 232, 518, 168, 522]); c.fill();
+    c.strokeStyle = 'rgba(255,255,255,0.08)'; c.lineWidth = 2; for (let y = 490; y < 520; y += 8) { c.beginPath(); c.moveTo(168, y + 3); c.lineTo(230, y - 3); c.stroke(); }
+    c.beginPath(); c.moveTo(170, 462); c.bezierCurveTo(205, 452, 255, 446, 300, 442); c.lineTo(296, 460); c.bezierCurveTo(255, 464, 210, 470, 176, 476); c.closePath();
+    c.fillStyle = lg(c, 0, 442, 0, 476, [[0, '#2b3440'], [1, '#0b0e13']]); c.fill();
+    c.save(); c.shadowColor = '#38bdf8'; c.shadowBlur = 10; c.strokeStyle = '#e0f1ff'; c.lineWidth = 2.5; c.beginPath(); c.moveTo(180, 468); c.bezierCurveTo(214, 458, 258, 452, 294, 450); c.stroke(); c.restore();
+    doorGap(c, [468, 414, 466, 460, 465, 510, 468, 552]);
+    handleBar(c, 560, 446);
+    c.fillStyle = '#0c0e11'; rr(c, 470, 408, 18, 9, 3); c.fill();
+  }
+};
+
 /* ---------- SUV ---------- */
 function suvBody(c) {
   c.beginPath(); c.moveTo(168, 568);
@@ -1305,7 +1499,7 @@ function suvGlass(c) { c.beginPath(); c.moveTo(458, 394); c.bezierCurveTo(490, 3
 function suvMirror(c) { c.beginPath(); c.moveTo(440, 392); c.bezierCurveTo(436, 372, 458, 362, 488, 364); c.bezierCurveTo(506, 366, 508, 384, 496, 392); c.bezierCurveTo(480, 397, 456, 397, 440, 392); c.closePath(); }
 const SUV = {
   name: 'SUV', full: 'Veículo · SUV / Picape', group: 'veic', exterior: true, vehicle: true,
-  sizes: ['suv', 'picape'], stripeTypes: ['racing', 'lateral', 'inferior'],
+  sizes: ['suv'], stripeTypes: ['racing', 'lateral', 'inferior'],
   mainLabel: 'Carroceria', accentLabel: 'Teto, colunas e retrovisores', pkgPartial: 'Teto preto',
   bg(c) { studioBg(c, 646, 520); },
   surface(c) {
@@ -1854,14 +2048,24 @@ const RECEPTION = {
   }
 };
 
-const SCENES = { car: CAR, suv: SUV, moto: MOTO, wall: WALL, door: DOOR, kitchen: KITCHEN, fridge: FRIDGE, facade: FACADE, reception: RECEPTION };
-const SCENE_GROUPS = [['Veículos', ['car', 'suv', 'moto']], ['Residencial', ['wall', 'door', 'kitchen', 'fridge']], ['Comercial', ['facade', 'reception']]];
+const SCENES = { hatch: HATCH, car: CAR, suv: SUV, picape: PICKUP, moto: MOTO, wall: WALL, door: DOOR, kitchen: KITCHEN, fridge: FRIDGE, facade: FACADE, reception: RECEPTION };
+const SCENE_GROUPS = [['Veículos', ['hatch', 'car', 'suv', 'picape', 'moto']], ['Residencial', ['wall', 'door', 'kitchen', 'fridge']], ['Comercial', ['facade', 'reception']]];
+const PAINTS = [
+  { k: 'prata', name: 'Prata', css: 'linear-gradient(135deg,#f1f3f6,#9aa1ab)' },
+  { k: 'branco', name: 'Branco', color: '#f2f3f1', type: 'solid' },
+  { k: 'preto', name: 'Preto', color: '#111214', type: 'solid' },
+  { k: 'cinza', name: 'Cinza', color: '#5f646b', type: 'metal' },
+  { k: 'vermelho', name: 'Vermelho', color: '#a3141c', type: 'metal' },
+  { k: 'azul', name: 'Azul', color: '#1f3f8a', type: 'metal' },
+  { k: 'bege', name: 'Bege / Champanhe', color: '#b8a88a', type: 'metal' },
+];
 const PHOTO_META = { name: 'Foto', full: 'Foto do cliente', group: 'foto', exterior: false, mainLabel: 'Área 1', accentLabel: 'Área 2', areas: { A: ['Área 1', 2.0, 1.2], B: ['Área 2', 1.0, 1.0] } };
 const VEH = {
   compacto: { label: 'Compacto / Hatch', full: 14, partial: 2.2, stripes: { racing: 4.6, lateral: 4.4, inferior: 4.4 } },
   sedan: { label: 'Sedan / Esportivo', full: 17, partial: 2.6, stripes: { racing: 5.0, lateral: 4.8, inferior: 4.8 } },
   suv: { label: 'SUV médio', full: 20, partial: 3.4, stripes: { racing: 5.4, lateral: 5.0, inferior: 5.0 } },
-  picape: { label: 'Picape / SUV grande', full: 23, partial: 3.8, stripes: { racing: 5.8, lateral: 5.6, inferior: 5.6 } },
+  picape_c: { label: 'Picape compacta', full: 18, partial: 2.4, stripes: { racing: 5.2, lateral: 5.0, inferior: 5.0 } },
+  picape: { label: 'Picape média', full: 23, partial: 3.8, stripes: { racing: 5.8, lateral: 5.6, inferior: 5.6 } },
   street: { label: 'Naked / Street', full: 2.6, partial: 0.9, stripes: { racing: 1.2, lateral: 1.0 } },
   esportiva: { label: 'Esportiva carenada', full: 4.2, partial: 1.0, stripes: { racing: 1.6, lateral: 1.4 } },
 };
@@ -1871,11 +2075,11 @@ const curScene = () => state.scene === 'photo' ? PHOTO_META : SCENES[state.scene
    ESTADO + CONFIG
    ===================================================================== */
 const state = {
-  scene: 'car', mode: 'full', target: 'A',
+  scene: 'hatch', mode: 'full', target: 'A', paint: 'prata',
   mats: { A: DEFAULT_A, B: BLACK, S: WHITE },
   fin: { A: 'gloss', B: 'gloss', S: 'gloss' },
   bobina: 1.52, split: .5, stripes: 'none',
-  vsize: { car: 'sedan', suv: 'suv', moto: 'esportiva' },
+  vsize: { hatch: 'compacto', car: 'sedan', suv: 'suv', picape: 'picape_c', moto: 'esportiva' },
   dims: {}, fridgeSides: false,
   light: 1, curve: .6, texScale: 1, env: 'studio', blackout: false, lead: { nome: '', cidade: '', uf: '', carro: '' },
   view: 'normal', compare: false, cmp: [],
@@ -2012,8 +2216,8 @@ function homography(src, dst) {
   }
   return solve(A, b);
 }
-function texIndex(D) {
-  const w = D.w, h = D.h;
+function texIndex(V) {
+  const D = V.__src || V, w = D.w, h = D.h;
   let key = null;
   if (D.id === 'photo' && photo.persp) key = 'p' + JSON.stringify(photo.persp) + state.texScale;
   else if (state.curve > 0) key = 'c' + state.curve;
@@ -2087,9 +2291,9 @@ function zonesFor(matAOverride) {
   return { mode, A, B, S, blackout };
 }
 function compositeTo(D, Z, out) {
-  const { w, h, maskAll, maskAcc } = D, b = D.sd.data;
+  const { w, h, maskAll, maskAcc } = D, b = D.sd.data;  // D.sd = superfície base (pode estar repintada com a cor atual do carro)
   const PA = sampler(Z.A.m, Z.A.fin, D), PB = Z.B ? sampler(Z.B.m, Z.B.fin, D) : null, PS = Z.S ? sampler(Z.S.m, Z.S.fin, D) : null;
-  const strip = Z.S ? stripeMask(D, state.stripes) : null;
+  const strip = Z.S ? stripeMask(D.__src || D, state.stripes) : null;
   const ti = texIndex(D), mode = Z.mode;
   const img = new ImageData(w, h), o = img.data;
   for (let y = 0, i = 0; y < h; y++) for (let x = 0; x < w; x++, i++) {
@@ -2106,9 +2310,24 @@ function compositeTo(D, Z, out) {
   }
   if (out.width !== w || out.height !== h) { out.width = w; out.height = h; }
   const ox = out.getContext('2d'); ox.putImageData(img, 0, 0);
-  if (D.det) ox.drawImage(D.det, 0, 0);
+  if (D.det && !Z.noDet) ox.drawImage(D.det, 0, 0);
   if (Z.blackout) { const sc = D.w / 1200; ox.save(); ox.setTransform(sc, 0, 0, sc, 0, 0); SCENES[D.id].blackout(ox); ox.restore(); }
   return out;
+}
+
+/* ---------- cor atual do carro (repinta o "antes") ---------- */
+function viewData(D) {
+  const sc = SCENES[D.id];
+  if (!sc || !sc.vehicle || !state.paint || state.paint === 'prata') return D;
+  const P = PAINTS.find(x => x.k === state.paint); if (!P || !P.color) return D;
+  if (!D._pb || D._pb.k !== P.k) {
+    const m = { id: 'paint-' + P.k, name: P.name, type: P.type, color: P.color, finish: 'gloss' };
+    const c = mk(D.w, D.h); compositeTo(D, { mode: 'full', A: { m, fin: 'gloss' }, B: null, S: null, blackout: false, noDet: true }, c);
+    const sd = ctx2(c).getImageData(0, 0, D.w, D.h);
+    const base = mk(D.w, D.h), bx = base.getContext('2d'); bx.drawImage(c, 0, 0); if (D.det) bx.drawImage(D.det, 0, 0);
+    D._pb = { k: P.k, sd, base };
+  }
+  return Object.assign(Object.create(D), { sd: D._pb.sd, base: D._pb.base, __src: D });
 }
 
 /* ---------- comparação lado a lado ---------- */
@@ -2150,7 +2369,7 @@ async function render() {
   if (state.scene === 'photo' && state.edit) { cur = { w: photo.surf.width, h: photo.surf.height }; sizeStage(cur.w, cur.h); drawView(); updateOverlay(); return; }
   busy(true, state.compare ? 'Renderizando comparação…' : 'Renderizando película…'); await nextFrame(); if (tok !== renderTok) return;
   const t0 = performance.now();
-  const D = sceneData(); cur = D;
+  const D = viewData(sceneData()); cur = D;
   if (state.compare) renderCompare(D); else compositeTo(D, zonesFor(), afterC);
   stats.ms = performance.now() - t0;
   if (tok !== renderTok) return;
@@ -2792,6 +3011,17 @@ function updateQuote(e) {
   $('#qTot').textContent = q.priced ? brl(q.total) : 'Preencha os preços';
   $('#qTot').style.fontSize = q.priced ? '' : '12px';
 }
+function buildPaints() {
+  const sc = curScene(), bar = $('#paintBar');
+  const show = !!sc.vehicle && !state.compare && state.scene !== 'photo';
+  bar.hidden = !show; if (!show) return;
+  const box = $('#paints'); box.innerHTML = '';
+  for (const P of PAINTS) {
+    const b = document.createElement('button'); b.className = 'pt' + (state.paint === P.k ? ' on' : ''); b.title = P.name; b.setAttribute('aria-label', 'Cor atual: ' + P.name);
+    b.style.background = P.css || P.color; b.onclick = () => { state.paint = P.k; render(); }; box.appendChild(b);
+  }
+  $('#paintName').textContent = (PAINTS.find(x => x.k === state.paint) || PAINTS[0]).name;
+}
 function buildPkgs() {
   const sc = curScene(), Z = zonesFor(), box = $('#pkgs'); box.innerHTML = '';
   const pr = k => +(SITE_CONFIG.precos || {})[k] || 0;
@@ -2842,7 +3072,7 @@ function updateUI() {
   $$('#modeSeg button').forEach(b => b.classList.toggle('on', b.dataset.v === Z.mode));
   $$('#finishSeg button').forEach(b => b.classList.toggle('on', b.dataset.v === state.fin[state.target]));
   $$('#pFinish button').forEach(b => b.classList.toggle('on', b.dataset.v === state.fin.A));
-  buildTargets(); buildPkgs();
+  buildTargets(); buildPkgs(); buildPaints();
   $$('#envSeg button').forEach(b => b.classList.toggle('on', b.dataset.v === state.env));
   const bo = $('#boBtn'); bo.hidden = !(sc.vehicle && sc.blackout); bo.classList.toggle('on', !!state.blackout);
   $('#targetBar').hidden = state.compare || (state.scene === 'photo' && state.edit);
@@ -2999,6 +3229,7 @@ function leadText() {
   const veic = state.scene === 'photo' ? 'Minha foto (imagem em anexo)' : sceneDesc() + ' (modelo do simulador)';
   const lines = [`Olá! ${ld.nome ? 'Sou ' + ld.nome + ' e f' : 'F'}iz uma simulação no simulador de envelopamento da ${SITE_CONFIG.nome || 'Alltak'} ${isCar ? '🚗' : '🏠'}`, ''];
   if (ld.carro) lines.push(`• ${isCar ? 'Meu carro' : 'O que quero envelopar'}: ${ld.carro}`);
+  if (isCar) lines.push(`• Cor atual do carro: ${(PAINTS.find(x => x.k === state.paint) || PAINTS[0]).name}`);
   if (ld.cidade || ld.uf) lines.push(`• Cidade: ${[ld.cidade, ld.uf].filter(Boolean).join(' / ')}`);
   lines.push(`• Simulação: ${veic}`, `• Estilo: ${state.scene === 'photo' ? MODE_LABEL(Z.mode) : (Z.mode === 'partial' ? (sc.pkgPartial || 'Parcial') : MODE_LABEL(Z.mode))}${Z.blackout ? ' + blackout' : ''}${Z.S ? ' + faixas' : ''}`,
     `• ${Z.mode === 'partial' ? sc.accentLabel : (Z.mode === 'duo' ? sc.mainLabel : 'Película')}: ${L(Z.A.m).name} · ${Z.A.m.name}${Z.A.m.code ? ' (cód. ' + Z.A.m.code + ')' : ''} · ${FIN_LABEL[Z.A.fin]}`);
@@ -3052,13 +3283,13 @@ function toast(t) { const el = $('#toast'); el.textContent = t; el.classList.add
 /* =====================================================================
    INTEGRAÇÃO: URL, postMessage, API, catálogo
    ===================================================================== */
-const P_SCENE = { carro: 'car', suv: 'suv', moto: 'moto', parede: 'wall', porta: 'door', bancada: 'kitchen', geladeira: 'fridge', fachada: 'facade', recepcao: 'reception', foto: 'photo' };
+const P_SCENE = { hatch: 'hatch', carro: 'car', sedan: 'car', suv: 'suv', picape: 'picape', moto: 'moto', parede: 'wall', porta: 'door', bancada: 'kitchen', geladeira: 'fridge', fachada: 'facade', recepcao: 'reception', foto: 'photo' };
 const P_FIN = { brilho: 'gloss', acetinado: 'satin', fosco: 'matte' };
 const P_MODE = { completo: 'full', parcial: 'partial', duas: 'duo' };
 const inv = o => Object.fromEntries(Object.entries(o).map(([a, b]) => [b, a]));
 function baseURL() { if (cfg.url && /^https?:\/\//.test(cfg.url)) return cfg.url.split('?')[0]; return /^https?:/.test(location.protocol) ? location.origin + location.pathname : 'https://SEU-DOMINIO.com.br/alltak-studio-preview.html'; }
 function shareURL(over = {}) {
-  const sc = over.scene || (state.scene === 'photo' ? 'car' : state.scene);
+  const sc = over.scene || (state.scene === 'photo' ? 'hatch' : state.scene);
   const cref = id => { const m = matById(id); return m.code || m.id; };
   const p = new URLSearchParams({ cena: inv(P_SCENE)[sc], cor: cref(over.cor || state.mats.A), acabamento: inv(P_FIN)[over.fin || state.fin.A] });
   if (!over.cor) {
@@ -3067,6 +3298,7 @@ function shareURL(over = {}) {
     if (state.stripes !== 'none' && SCENES[sc] && SCENES[sc].vehicle) { p.set('faixa', state.stripes); p.set('corfaixa', cref(state.mats.S)); }
     p.set('bobina', state.bobina);
     if (state.blackout) p.set('blackout', '1');
+    if (state.paint !== 'prata' && SCENES[sc] && SCENES[sc].vehicle) p.set('pintura', state.paint);
     if (state.env !== 'studio') p.set('luz', { day: 'dia', night: 'noite', garage: 'garagem' }[state.env]);
   }
   return baseURL() + '?' + p.toString();
@@ -3083,6 +3315,7 @@ function applyExternal(o) {
   if (P_MODE[o.modo] || ['full', 'partial', 'duo'].includes(o.modo)) state.mode = P_MODE[o.modo] || o.modo;
   if (['none', 'racing', 'lateral', 'inferior'].includes(o.faixa)) state.stripes = o.faixa;
   if ([1.22, 1.52].includes(+o.bobina)) state.bobina = +o.bobina;
+  if (PAINTS.some(x => x.k === o.pintura)) state.paint = o.pintura;
   const LUZ = { estudio: 'studio', dia: 'day', noite: 'night', garagem: 'garage' }; if (LUZ[o.luz] || ENV_LABEL[o.luz]) state.env = LUZ[o.luz] || o.luz;
   if (o.blackout != null) state.blackout = o.blackout === true || o.blackout === '1' || o.blackout === 1;
   if (!curScene().vehicle && state.mode === 'partial') state.mode = 'full';
@@ -3256,7 +3489,7 @@ const DB = {
   del(id) { return this.run('readwrite', s => s.delete(id)); }
 };
 const toBlob = (c, type = 'image/png', q) => new Promise(r => c.toBlob(r, type, q));
-function snapshot() { return JSON.parse(JSON.stringify({ scene: state.scene, mode: state.mode, mats: state.mats, fin: state.fin, bobina: state.bobina, stripes: state.stripes, vsize: state.vsize, dims: state.dims, fridgeSides: state.fridgeSides, light: state.light, curve: state.curve, env: state.env, blackout: state.blackout, texScale: state.texScale, quote: state.quote, split: state.split, feather: state.feather })); }
+function snapshot() { return JSON.parse(JSON.stringify({ scene: state.scene, mode: state.mode, mats: state.mats, fin: state.fin, bobina: state.bobina, stripes: state.stripes, vsize: state.vsize, dims: state.dims, fridgeSides: state.fridgeSides, light: state.light, curve: state.curve, env: state.env, blackout: state.blackout, paint: state.paint, texScale: state.texScale, quote: state.quote, split: state.split, feather: state.feather })); }
 async function saveProject() {
   if (!cur || !cur.base) { toast('Gere a simulação antes de salvar.'); return; }
   const nome = ($('#projName').value || state.quote.cliente || sceneName()).trim();
@@ -3287,14 +3520,14 @@ async function openProject(id) {
     for (const [k, b] of [['m1', p.m1], ['m2', p.m2]]) if (b) { const mi = await blobImg(b); ctx2(photo[k]).drawImage(mi, 0, 0, photo[k].width, photo[k].height); }
     photo.persp = p.persp || null; markMaskDirty();
   }
-  if (state.scene === 'photo' && !photo.surf) state.scene = 'car';
+  if (state.scene === 'photo' && !photo.surf) state.scene = 'hatch';
   closeModals(); texCache.clear(); render(); toast(`Projeto “${p.nome}” aberto.`);
 }
 
 /* ---------- QR / etiqueta ---------- */
 function drawQRLabel() {
   const c = $('#qrLabel'), x = c.getContext('2d'), W = c.width, H = c.height, m = matById(state.mats.A), L = lineById(m.line);
-  const scn = $('#qrScene').value || (state.scene === 'photo' ? 'car' : state.scene);
+  const scn = $('#qrScene').value || (state.scene === 'photo' ? 'hatch' : state.scene);
   const url = shareURL({ scene: scn, cor: m.id, fin: state.fin.A });
   x.fillStyle = '#fff'; x.fillRect(0, 0, W, H);
   x.fillStyle = '#0e1013'; x.fillRect(0, 0, W, 110);
@@ -3317,7 +3550,7 @@ function drawQRLabel() {
 }
 function openQR() {
   const s = $('#qrScene'); s.innerHTML = Object.entries(SCENES).map(([id, sc]) => `<option value="${id}">${esc(sc.full)}</option>`).join('');
-  s.value = state.scene === 'photo' ? 'car' : state.scene; s.onchange = drawQRLabel;
+  s.value = state.scene === 'photo' ? 'hatch' : state.scene; s.onchange = drawQRLabel;
   drawQRLabel(); openModal('#mQR');
 }
 
@@ -3456,7 +3689,7 @@ if (PUBLIC) {
   state.tol = 32; $('#tolSize').value = 32; syncOutputs();
   $('#empty').querySelector('b').textContent = 'Envie uma foto do seu carro ou ambiente';
   $('#empty').querySelector('p').textContent = 'Carro: foto de lado, inteiro e com boa luz. Casa: foto de frente para a parede, porta ou móvel. Depois é só tocar na superfície para escolher onde vai o adesivo.';
-  if (!SCENES[state.scene] || SCENES[state.scene].group === 'com') state.scene = 'car';
+  if (!SCENES[state.scene] || SCENES[state.scene].group === 'com') state.scene = 'hatch';
 }
 logoImg.decode ? logoImg.decode().then(() => { setupPWA(); MATERIALS.forEach(m => delete m._roll); buildCatalog(); updateUI(); }, setupPWA) : (logoImg.onload = setupPWA);
 render().then(() => { if (params.apresentar === '1') setPresent(true); setTimeout(peek, 250); });
